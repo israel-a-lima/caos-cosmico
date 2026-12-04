@@ -5,25 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Caos Cósmico — Otimizador de Heróis (Dota 2: Parque Sombrio • Ato II)</title>
   <meta name="description" content="Otimizador de heróis para o evento Caos Cósmico (Parque Sombrio — Ato II) do Dota 2. Descubra quais heróis jogar em Partida Normal, Turbo ou Média com base nos seus bilhetes." />
-  <meta name="theme-color" content="#120b20" />
+  <meta name="theme-color" content="#0b0816" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Caos Cósmico" />
-  <link rel="icon" type="image/png" href="img/bilhetes/O%20Mundo.png" />
-  <link rel="apple-touch-icon" href="img/bilhetes/O%20Mundo.png" />
+  <link rel="icon" type="image/png" href="img/ui/winged_eye.png" />
+  <link rel="apple-touch-icon" href="img/ui/winged_eye.png" />
 
-  <!-- Para o cartão de pré-visualização com imagem aparecer no WhatsApp e Discord, substitua SEU-USUARIO pela sua URL final do GitHub Pages nas tags og:url, og:image e twitter:image (você também pode trocar a imagem por um banner img/og-preview.png de 1200x630). -->
+  <!-- Para o cartão de pré-visualização com imagem aparecer no WhatsApp e Discord, substitua SEU-USUARIO pela sua URL final do GitHub Pages nas tags og:url, og:image e twitter:image. -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
-  <meta property="og:site_name" content="Caos Cósmico — Dota 2" />
-  <meta property="og:title" content="Caos Cósmico — Otimizador de Heróis (Dota 2)" />
-  <meta property="og:description" content="Informe os bilhetes necessários no mapa do Parque Sombrio (Ato II) e seu inventário para rankear todos os 127 heróis em Partida Normal, Turbo e Média." />
+  <meta property="og:title" content="Caos Cósmico — Otimizador de Heróis (Dota 2: Parque Sombrio • Ato II)" />
+  <meta property="og:description" content="Descubra os melhores heróis para farmar bilhetes no Ato II do Parque Sombrio (Normal, Turbo e Média), gerencie bifurcações de casas e trocas no Negociante de Bilhetes." />
   <meta property="og:url" content="https://israel-a-lima.github.io/caos-cosmico/" />
-  <meta property="og:image" content="https://israel-a-lima.github.io/caos-cosmico/img/bilhetes/O%20Mundo.png" />
+  <meta property="og:image" content="https://israel-a-lima.github.io/caos-cosmico/img/ui/midway_madness_banner.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Caos Cósmico — Parque Sombrio Ato II (Dota 2)" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Caos Cósmico — Otimizador de Heróis (Dota 2)" />
-  <meta name="twitter:description" content="Ranking automático dos 127 heróis para o Ato II do Parque Sombrio (Dota 2), com cálculo para Normal, Turbo e Negociante de Bilhetes." />
-  <meta name="twitter:image" content="https://israel-a-lima.github.io/caos-cosmico/img/bilhetes/O%20Mundo.png" />
+  <meta name="twitter:description" content="Ranking probabilístico dos 127 heróis para Normal, Turbo e Média no evento Caos Cósmico do Dota 2." />
+  <meta name="twitter:image" content="https://israel-a-lima.github.io/caos-cosmico/img/ui/midway_madness_banner.jpg" />
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -300,6 +303,7 @@
     body.view-mobile .mobile-stack {
       display: flex;
       flex-direction: column;
+      align-items: stretch;
       gap: 10px;
     }
 
@@ -310,6 +314,34 @@
 
     body.view-mobile .header-subtitle-text {
       font-size: 0.65rem;
+    }
+
+    /* Emblema oficial do evento no cabeçalho */
+    .brand-emblem-img {
+      height: 52px;
+      width: auto;
+      max-width: 112px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 10px rgba(154, 107, 255, 0.35));
+    }
+
+    body.view-mobile .brand-emblem-img {
+      height: 38px;
+      max-width: 84px;
+    }
+
+    /* Atenuação visual sutil para heróis marcados como ignorados */
+    .hero-row-ignored {
+      opacity: 0.56;
+    }
+
+    .hero-row-ignored:hover {
+      opacity: 0.78;
+    }
+
+    .hero-row-ignored .hero-portrait-wrap img {
+      filter: grayscale(75%) brightness(0.85);
     }
 
     /* Chips de destaque para bilhetes faltantes */
@@ -367,12 +399,10 @@
       <div class="flex items-center justify-between gap-2.5">
         <!-- Marca e Título -->
         <div class="min-w-0 flex items-center gap-2.5">
-          <!-- Emblema Lua Crescente + Estrela de 4 Pontas -->
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-arcane-crimson/35 via-abyss-800 to-arcane-violet/35 border border-arcane-gold/40 flex items-center justify-center shrink-0 shadow-inner">
-            <svg class="w-6 h-6 text-arcane-gold" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <path d="M17.5 4.8a9.2 9.2 0 1 0 5.7 16.4A7.6 7.6 0 0 1 17.5 4.8Z" fill="currentColor" opacity="0.9"/>
-              <path d="M20.5 6l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1 1-2.5Z" fill="#f4efe6"/>
-            </svg>
+          <!-- Emblema Oficial do Evento -->
+          <div class="shrink-0 flex items-center justify-center">
+            <img src="img/ui/dark_carnival_emblem_act2_2.png" alt="Parque Sombrio — Ato II" class="brand-emblem-img" decoding="async" data-emblem-img="1" />
+            <span class="hidden px-2.5 py-1.5 rounded-xl bg-abyss-800/90 border border-arcane-gold/40 font-display text-[11px] font-bold tracking-wider text-arcane-gold uppercase">Ato II</span>
           </div>
           <div class="min-w-0">
             <div class="header-subtitle-text flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-arcane-gold/90 truncate">
@@ -536,33 +566,52 @@
               </p>
             </div>
 
-            <!-- Seletor Normal | Turbo | Média -->
-            <div class="grid grid-cols-3 p-1 rounded-xl bg-abyss-950 border border-arcane-gold/25 shrink-0 w-full sm:w-auto min-w-[230px]">
-              <button type="button" data-action="set-mode" data-mode="normal" class="mode-btn min-h-[42px] px-3 py-1.5 rounded-lg text-xs font-bold transition">Normal</button>
-              <button type="button" data-action="set-mode" data-mode="turbo" class="mode-btn min-h-[42px] px-3 py-1.5 rounded-lg text-xs font-bold transition">Turbo</button>
-              <button type="button" data-action="set-mode" data-mode="average" class="mode-btn min-h-[42px] px-3 py-1.5 rounded-lg text-xs font-bold transition">Média</button>
+            <!-- Botões de Modo: Normal | Turbo | Média -->
+            <div class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-abyss-950 border border-arcane-gold/25 shrink-0" role="tablist" aria-label="Modo de partida">
+              <button type="button" role="tab" id="btn-mode-normal" data-action="set-mode" data-mode="normal"
+                class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+                Normal
+              </button>
+              <button type="button" role="tab" id="btn-mode-turbo" data-action="set-mode" data-mode="turbo"
+                class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+                Turbo
+              </button>
+              <button type="button" role="tab" id="btn-mode-average" data-action="set-mode" data-mode="average"
+                class="min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap">
+                Média
+              </button>
             </div>
           </div>
 
-          <!-- Barra de Ferramentas: Busca (Nome ou Bilhete), Filtro de Bilhete e Só Favoritos -->
+          <!-- Barra de Ferramentas: Busca (Nome ou Bilhete), Filtro de Bilhete, Só Favoritos e Ocultar Ignorados -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <div class="sm:col-span-5 relative">
+            <div class="sm:col-span-4 relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-arcane-muted text-xs pointer-events-none">🔍</span>
               <input id="search-input" type="text" maxlength="60" placeholder="Buscar herói ou bilhete..."
                 class="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-sm text-arcane-ivory placeholder-arcane-muted/60 focus:outline-none focus:border-arcane-gold" />
             </div>
 
-            <div class="sm:col-span-4">
+            <div class="sm:col-span-3">
               <select id="ticket-filter" aria-label="Filtrar por bilhete"
                 class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs sm:text-sm text-arcane-ivory focus:outline-none focus:border-arcane-gold">
                 <option value="">Todos os bilhetes</option>
               </select>
             </div>
 
-            <div class="sm:col-span-3">
-              <button type="button" id="btn-only-favs" data-action="toggle-only-favs"
-                class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs font-semibold text-arcane-muted hover:text-arcane-gold hover:border-arcane-gold/60 transition flex items-center justify-center gap-1.5">
-                <span>★</span> Só favoritos
+            <div class="sm:col-span-5 grid grid-cols-2 gap-2">
+              <button type="button" id="btn-only-favs" data-action="toggle-only-favs" aria-pressed="false"
+                class="w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs font-semibold text-arcane-muted hover:text-arcane-gold hover:border-arcane-gold/60 transition flex items-center justify-center gap-1.5">
+                <span>★</span>
+                <span class="truncate">Só favoritos</span>
+              </button>
+
+              <button type="button" id="btn-hide-ignored" data-action="toggle-hide-ignored" aria-pressed="false"
+                class="w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs font-semibold text-arcane-muted hover:text-rose-200 hover:border-arcane-crimson/60 transition flex items-center justify-center gap-1.5">
+                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line>
+                </svg>
+                <span id="hide-ignored-label" class="truncate">Ocultar ignorados</span>
               </button>
             </div>
           </div>
@@ -674,153 +723,171 @@
     const HERO_TICKETS = TICKETS_DATA.filter(t => !t.isScrap);
     const HERO_TICKET_NAMES = HERO_TICKETS.map(t => t.name);
     const TICKET_BY_NAME = Object.create(null);
-    TICKETS_DATA.forEach(t => { TICKET_BY_NAME[t.name] = t; });
+    const TICKET_ORDER_INDEX = Object.create(null);
+    TICKETS_DATA.forEach((t, idx) => {
+      TICKET_BY_NAME[t.name] = t;
+      TICKET_ORDER_INDEX[t.name] = idx;
+    });
 
     // Base completa dos 127 heróis (formato: { id, name, t: [b1, b2, b3], file: 'arquivo.png' } em img/herois/)
     const HEROES_DATA = [
-      { id: 1,   name: 'Anti-Mage',          t: ['A Justiça', 'A Temperança', 'A Temperança'], file: 'antimage.png' },
-      { id: 2,   name: 'Axe',                t: ['O Carro', 'O Julgamento', 'O Julgamento'],   file: 'axe.png' },
-      { id: 3,   name: 'Crystal Maiden',     t: ['A Imperatriz', 'O Enforcado', 'A Temperança'], file: 'crystal_maiden.png' },
-      { id: 4,   name: 'Dazzle',             t: ['O Papa', 'O Papa', 'O Julgamento'],          file: 'dazzle.png' },
-      { id: 5,   name: 'Drow Ranger',        t: ['A Justiça', 'A Lua', 'A Lua'],               file: 'drow_ranger.png' },
-      { id: 6,   name: 'Earthshaker',        t: ['A Torre', 'A Torre', 'A Torre'],             file: 'earthshaker.png' },
-      { id: 7,   name: 'Lich',               t: ['O Enforcado', 'A Temperança', 'O Julgamento'], file: 'lich.png' },
-      { id: 8,   name: 'Lina',               t: ['A Temperança', 'A Torre', 'O Sol'],          file: 'lina.png' },
-      { id: 9,   name: 'Lion',               t: ['O Enforcado', 'O Enforcado', 'O Julgamento'], file: 'lion.png' },
-      { id: 10,  name: 'Mirana',             t: ['O Carro', 'A Lua', 'A Lua'],                 file: 'mirana.png' },
-      { id: 11,  name: 'Morphling',          t: ['A Temperança', 'A Temperança', 'O Mundo'],   file: 'morphling.png' },
-      { id: 12,  name: 'Necrophos',          t: ['O Papa', 'O Julgamento', 'O Julgamento'],    file: 'necrolyte.png' },
-      { id: 13,  name: 'Puck',               t: ['O Enforcado', 'A Lua', 'O Sol'],             file: 'puck.png' },
-      { id: 14,  name: 'Pudge',              t: ['O Enforcado', 'O Enforcado', 'A Torre'],     file: 'pudge.png' },
-      { id: 15,  name: 'Razor',              t: ['A Justiça', 'O Julgamento', 'O Julgamento'], file: 'razor.png' },
-      { id: 16,  name: 'Sand King',          t: ['A Torre', 'A Torre', 'O Mundo'],             file: 'sand_king.png' },
-      { id: 17,  name: 'Shadow Shaman',      t: ['O Papa', 'O Enforcado', 'A Lua'],            file: 'shadow_shaman.png' },
-      { id: 18,  name: 'Storm Spirit',       t: ['O Carro', 'O Sol', 'O Sol'],                 file: 'storm_spirit.png' },
-      { id: 19,  name: 'Sven',               t: ['O Papa', 'A Justiça', 'A Justiça'],          file: 'sven.png' },
-      { id: 20,  name: 'Tidehunter',         t: ['A Torre', 'A Torre', 'A Lua'],               file: 'tidehunter.png' },
-      { id: 21,  name: 'Vengeful Spirit',    t: ['A Justiça', 'A Justiça', 'O Enforcado'],     file: 'vengefulspirit.png' },
-      { id: 22,  name: 'Windranger',         t: ['A Imperatriz', 'O Carro', 'O Sol'],          file: 'windrunner.png' },
-      { id: 23,  name: 'Witch Doctor',       t: ['A Temperança', 'O Sol', 'O Julgamento'],     file: 'witch_doctor.png' },
-      { id: 24,  name: 'Zeus',               t: ['O Julgamento', 'O Julgamento', 'O Julgamento'], file: 'zuus.png' },
-      { id: 25,  name: 'Slardar',            t: ['O Papa', 'A Justiça', 'A Lua'],              file: 'slardar.png' },
-      { id: 26,  name: 'Enigma',             t: ['A Torre', 'O Mundo', 'O Mundo'],             file: 'enigma.png' },
-      { id: 27,  name: 'Faceless Void',      t: ['O Enforcado', 'O Enforcado', 'O Mundo'],     file: 'faceless_void.png' },
-      { id: 28,  name: 'Tiny',               t: ['A Torre', 'O Mundo', 'O Mundo'],             file: 'tiny.png' },
-      { id: 29,  name: 'Viper',              t: ['O Carro', 'A Temperança', 'A Torre'],        file: 'viper.png' },
-      { id: 30,  name: 'Venomancer',         t: ['A Imperatriz', 'A Imperatriz', 'A Temperança'], file: 'venomancer.png' },
-      { id: 31,  name: 'Clockwerk',          t: ['O Carro', 'A Justiça', 'A Torre'],           file: 'rattletrap.png' },
-      { id: 32,  name: "Nature's Prophet",   t: ['A Imperatriz', 'A Imperatriz', 'O Mundo'],   file: 'furion.png' },
-      { id: 33,  name: 'Dark Seer',          t: ['O Papa', 'O Papa', 'O Mundo'],               file: 'dark_seer.png' },
-      { id: 34,  name: 'Sniper',             t: ['A Justiça', 'A Justiça', 'O Sol'],           file: 'sniper.png' },
-      { id: 35,  name: 'Pugna',              t: ['O Papa', 'O Papa', 'O Mundo'],               file: 'pugna.png' },
-      { id: 36,  name: 'Beastmaster',        t: ['A Imperatriz', 'A Imperatriz', 'O Carro'],   file: 'beastmaster.png' },
-      { id: 37,  name: 'Enchantress',        t: ['A Imperatriz', 'A Imperatriz', 'A Imperatriz'], file: 'enchantress.png' },
-      { id: 38,  name: 'Leshrac',            t: ['A Temperança', 'A Torre', 'O Mundo'],        file: 'leshrac.png' },
-      { id: 39,  name: 'Shadow Fiend',       t: ['A Lua', 'O Julgamento', 'O Julgamento'],     file: 'nevermore.png' },
-      { id: 40,  name: 'Tinker',             t: ['O Carro', 'A Torre', 'O Mundo'],             file: 'tinker.png' },
-      { id: 41,  name: 'Weaver',             t: ['O Enforcado', 'A Temperança', 'O Mundo'],    file: 'weaver.png' },
-      { id: 42,  name: 'Night Stalker',      t: ['A Torre', 'A Lua', 'A Lua'],                 file: 'night_stalker.png' },
-      { id: 43,  name: 'Ancient Apparition', t: ['O Julgamento', 'O Mundo', 'O Mundo'],        file: 'ancient_apparition.png' },
-      { id: 44,  name: 'Spectre',            t: ['O Enforcado', 'A Lua', 'O Julgamento'],      file: 'spectre.png' },
-      { id: 45,  name: 'Doom',               t: ['A Torre', 'O Julgamento', 'O Julgamento'],   file: 'doom_bringer.png' },
-      { id: 46,  name: 'Juggernaut',         t: ['O Papa', 'O Papa', 'A Justiça'],             file: 'juggernaut.png' },
-      { id: 47,  name: 'Bloodseeker',        t: ['O Papa', 'O Papa', 'O Julgamento'],          file: 'bloodseeker.png' },
-      { id: 48,  name: 'Riki',               t: ['O Enforcado', 'A Lua', 'A Lua'],             file: 'riki.png' },
-      { id: 49,  name: 'Kunkka',             t: ['A Torre', 'O Julgamento', 'O Mundo'],        file: 'kunkka.png' },
-      { id: 50,  name: 'Chen',               t: ['O Papa', 'O Papa', 'O Papa'],                file: 'chen.png' },
-      { id: 51,  name: 'Queen of Pain',      t: ['A Imperatriz', 'O Enforcado', 'O Enforcado'], file: 'queenofpain.png' },
-      { id: 52,  name: 'Wraith King',        t: ['A Torre', 'O Julgamento', 'O Julgamento'],   file: 'skeleton_king.png' },
-      { id: 53,  name: 'Broodmother',        t: ['A Imperatriz', 'A Imperatriz', 'O Enforcado'], file: 'broodmother.png' },
-      { id: 54,  name: 'Huskar',             t: ['O Papa', 'O Enforcado', 'O Enforcado'],      file: 'huskar.png' },
-      { id: 55,  name: 'Jakiro',             t: ['A Temperança', 'A Temperança', 'O Sol'],     file: 'jakiro.png' },
-      { id: 56,  name: 'Batrider',           t: ['O Carro', 'O Carro', 'O Sol'],               file: 'batrider.png' },
-      { id: 57,  name: 'Omniknight',         t: ['A Justiça', 'A Justiça', 'A Justiça'],       file: 'omniknight.png' },
-      { id: 58,  name: 'Dragon Knight',      t: ['A Justiça', 'A Justiça', 'O Sol'],           file: 'dragon_knight.png' },
-      { id: 59,  name: 'Warlock',            t: ['O Papa', 'O Papa', 'A Torre'],               file: 'warlock.png' },
-      { id: 60,  name: 'Alchemist',          t: ['A Temperança', 'A Temperança', 'O Sol'],     file: 'alchemist.png' },
-      { id: 61,  name: 'Lifestealer',        t: ['A Justiça', 'O Enforcado', 'O Enforcado'],   file: 'life_stealer.png' },
-      { id: 62,  name: 'Death Prophet',      t: ['A Lua', 'O Julgamento', 'O Julgamento'],     file: 'death_prophet.png' },
-      { id: 63,  name: 'Ursa',               t: ['A Imperatriz', 'A Imperatriz', 'O Carro'],   file: 'ursa.png' },
-      { id: 64,  name: 'Bounty Hunter',      t: ['A Justiça', 'A Justiça', 'A Lua'],           file: 'bounty_hunter.png' },
-      { id: 65,  name: 'Silencer',           t: ['A Justiça', 'A Justiça', 'O Julgamento'],    file: 'silencer.png' },
-      { id: 66,  name: 'Spirit Breaker',     t: ['O Carro', 'O Carro', 'O Carro'],             file: 'spirit_breaker.png' },
-      { id: 67,  name: 'Invoker',            t: ['A Temperança', 'A Temperança', 'O Mundo'],   file: 'invoker.png' },
-      { id: 68,  name: 'Clinkz',             t: ['O Sol', 'O Julgamento', 'O Julgamento'],     file: 'clinkz.png' },
-      { id: 69,  name: 'Outworld Destroyer', t: ['A Justiça', 'O Julgamento', 'O Mundo'],      file: 'obsidian_destroyer.png' },
-      { id: 70,  name: 'Bane',               t: ['O Enforcado', 'A Lua', 'A Lua'],             file: 'bane.png' },
-      { id: 71,  name: 'Shadow Demon',       t: ['O Enforcado', 'A Torre', 'A Lua'],           file: 'shadow_demon.png' },
-      { id: 72,  name: 'Lycan',              t: ['A Imperatriz', 'A Lua', 'A Lua'],            file: 'lycan.png' },
-      { id: 73,  name: 'Lone Druid',         t: ['A Imperatriz', 'A Imperatriz', 'A Temperança'], file: 'lone_druid.png' },
-      { id: 74,  name: 'Brewmaster',         t: ['A Temperança', 'A Temperança', 'A Temperança'], file: 'brewmaster.png' },
-      { id: 75,  name: 'Phantom Lancer',     t: ['O Carro', 'A Justiça', 'A Lua'],             file: 'phantom_lancer.png' },
-      { id: 76,  name: 'Treant Protector',   t: ['A Imperatriz', 'A Imperatriz', 'A Temperança'], file: 'treant.png' },
-      { id: 77,  name: 'Ogre Magi',          t: ['A Temperança', 'O Sol', 'O Sol'],            file: 'ogre_magi.png' },
-      { id: 78,  name: 'Gyrocopter',         t: ['O Carro', 'O Sol', 'O Julgamento'],          file: 'gyrocopter.png' },
-      { id: 79,  name: 'Chaos Knight',       t: ['O Carro', 'O Carro', 'A Torre'],             file: 'chaos_knight.png' },
-      { id: 80,  name: 'Phantom Assassin',   t: ['O Papa', 'A Justiça', 'O Julgamento'],       file: 'phantom_assassin.png' },
-      { id: 81,  name: 'Rubick',             t: ['O Papa', 'O Papa', 'A Lua'],                 file: 'rubick.png' },
-      { id: 82,  name: 'Luna',               t: ['A Lua', 'A Lua', 'A Lua'],                   file: 'luna.png' },
-      { id: 83,  name: 'Io',                 t: ['A Imperatriz', 'O Mundo', 'O Mundo'],        file: 'wisp.png' },
-      { id: 84,  name: 'Undying',            t: ['O Enforcado', 'O Julgamento', 'O Julgamento'], file: 'undying.png' },
-      { id: 85,  name: 'Disruptor',          t: ['O Papa', 'A Justiça', 'A Torre'],            file: 'disruptor.png' },
-      { id: 86,  name: 'Templar Assassin',   t: ['O Papa', 'O Papa', 'A Lua'],                 file: 'templar_assassin.png' },
-      { id: 87,  name: 'Naga Siren',         t: ['A Imperatriz', 'O Enforcado', 'A Lua'],      file: 'naga_siren.png' },
-      { id: 88,  name: 'Nyx Assassin',       t: ['O Papa', 'O Enforcado', 'A Lua'],            file: 'nyx_assassin.png' },
-      { id: 89,  name: 'Keeper of the Light', t: ['O Sol', 'O Sol', 'O Mundo'],                file: 'keeper_of_the_light.png' },
-      { id: 90,  name: 'Visage',             t: ['A Justiça', 'O Enforcado', 'O Julgamento'],  file: 'visage.png' },
-      { id: 91,  name: 'Meepo',              t: ['O Sol', 'O Mundo', 'O Mundo'],               file: 'meepo.png' },
-      { id: 92,  name: 'Magnus',             t: ['O Carro', 'A Torre', 'A Torre'],             file: 'magnataur.png' },
-      { id: 93,  name: 'Centaur Warrunner',  t: ['O Carro', 'O Carro', 'A Justiça'],           file: 'centaur.png' },
-      { id: 94,  name: 'Slark',              t: ['O Carro', 'O Enforcado', 'A Lua'],           file: 'slark.png' },
-      { id: 95,  name: 'Timbersaw',          t: ['O Carro', 'A Torre', 'A Lua'],               file: 'shredder.png' },
-      { id: 96,  name: 'Medusa',             t: ['A Imperatriz', 'O Enforcado', 'A Lua'],      file: 'medusa.png' },
-      { id: 97,  name: 'Troll Warlord',      t: ['O Carro', 'A Temperança', 'A Torre'],        file: 'troll_warlord.png' },
-      { id: 98,  name: 'Tusk',               t: ['O Carro', 'A Justiça', 'O Sol'],             file: 'tusk.png' },
-      { id: 99,  name: 'Bristleback',        t: ['O Carro', 'A Torre', 'O Sol'],               file: 'bristleback.png' },
-      { id: 100, name: 'Skywrath Mage',      t: ['O Papa', 'O Papa', 'A Justiça'],             file: 'skywrath_mage.png' },
-      { id: 101, name: 'Elder Titan',        t: ['O Mundo', 'O Mundo', 'O Mundo'],             file: 'elder_titan.png' },
-      { id: 102, name: 'Abaddon',            t: ['O Papa', 'O Enforcado', 'O Julgamento'],     file: 'abaddon.png' },
-      { id: 103, name: 'Ember Spirit',       t: ['A Temperança', 'O Sol', 'O Sol'],            file: 'ember_spirit.png' },
-      { id: 104, name: 'Earth Spirit',       t: ['O Carro', 'A Temperança', 'O Mundo'],        file: 'earth_spirit.png' },
-      { id: 105, name: 'Legion Commander',   t: ['O Carro', 'A Justiça', 'A Justiça'],         file: 'legion_commander.png' },
-      { id: 106, name: 'Phoenix',            t: ['O Sol', 'O Sol', 'O Sol'],                   file: 'phoenix.png' },
-      { id: 107, name: 'Terrorblade',        t: ['O Enforcado', 'O Enforcado', 'A Lua'],       file: 'terrorblade.png' },
-      { id: 108, name: 'Techies',            t: ['A Torre', 'A Torre', 'O Sol'],               file: 'techies.png' },
-      { id: 109, name: 'Oracle',             t: ['O Papa', 'O Papa', 'O Mundo'],               file: 'oracle.png' },
-      { id: 110, name: 'Winter Wyvern',      t: ['O Enforcado', 'A Temperança', 'O Mundo'],    file: 'winter_wyvern.png' },
-      { id: 111, name: 'Arc Warden',         t: ['A Temperança', 'O Mundo', 'O Mundo'],        file: 'arc_warden.png' },
-      { id: 112, name: 'Underlord',          t: ['A Torre', 'A Torre', 'O Julgamento'],        file: 'abyssal_underlord.png' },
-      { id: 113, name: 'Monkey King',        t: ['O Enforcado', 'O Enforcado', 'O Enforcado'], file: 'monkey_king.png' },
-      { id: 114, name: 'Dark Willow',        t: ['A Imperatriz', 'A Imperatriz', 'A Lua'],     file: 'dark_willow.png' },
-      { id: 115, name: 'Pangolier',          t: ['O Carro', 'A Justiça', 'O Sol'],             file: 'pangolier.png' },
-      { id: 116, name: 'Grimstroke',         t: ['O Papa', 'O Enforcado', 'A Lua'],            file: 'grimstroke.png' },
-      { id: 117, name: 'Marte',              t: ['O Carro', 'O Carro', 'A Justiça'],           file: 'mars.png' },
-      { id: 118, name: 'Snapfire',           t: ['A Imperatriz', 'A Imperatriz', 'O Sol'],     file: 'snapfire.png' },
-      { id: 119, name: 'Void Spirit',        t: ['A Temperança', 'O Mundo', 'O Mundo'],        file: 'void_spirit.png' },
-      { id: 120, name: 'Hoodwink',           t: ['A Imperatriz', 'O Enforcado', 'A Lua'],      file: 'hoodwink.png' },
-      { id: 121, name: 'Dawnbreaker',        t: ['O Sol', 'O Sol', 'O Julgamento'],            file: 'dawnbreaker.png' },
-      { id: 122, name: 'Marci',              t: ['A Imperatriz', 'O Carro', 'O Sol'],          file: 'marci.png' },
-      { id: 123, name: 'Fera Primal',        t: ['O Carro', 'A Torre', 'A Torre'],             file: 'primal_beast.png' },
-      { id: 124, name: 'Muerta',             t: ['A Lua', 'O Julgamento', 'O Julgamento'],     file: 'muerta.png' },
-      { id: 125, name: 'Mestre Circense',    t: ['O Papa', 'O Sol', 'O Mundo'],                file: 'ringmaster.png' },
-      { id: 126, name: 'Kez',                t: ['O Carro', 'A Justiça', 'A Temperança'],      file: 'kez.png' },
-      { id: 127, name: 'Largo',              t: ['A Imperatriz', 'A Temperança', 'O Sol'],     file: 'largo.png' }
+      { id: 1,   name: 'Anti-Mage',           t: ['A Justiça', 'A Temperança', 'A Temperança'],     file: 'antimage.png' },
+      { id: 2,   name: 'Axe',                 t: ['O Carro', 'O Julgamento', 'O Julgamento'],       file: 'axe.png' },
+      { id: 3,   name: 'Crystal Maiden',      t: ['A Imperatriz', 'O Enforcado', 'A Temperança'],   file: 'crystal_maiden.png' },
+      { id: 4,   name: 'Dazzle',              t: ['O Papa', 'O Papa', 'O Julgamento'],              file: 'dazzle.png' },
+      { id: 5,   name: 'Drow Ranger',         t: ['A Justiça', 'A Lua', 'A Lua'],                   file: 'drow_ranger.png' },
+      { id: 6,   name: 'Earthshaker',         t: ['A Torre', 'A Torre', 'A Torre'],                 file: 'earthshaker.png' },
+      { id: 7,   name: 'Lich',                t: ['O Enforcado', 'A Temperança', 'O Julgamento'],   file: 'lich.png' },
+      { id: 8,   name: 'Lina',                t: ['A Temperança', 'A Torre', 'O Sol'],              file: 'lina.png' },
+      { id: 9,   name: 'Lion',                t: ['O Enforcado', 'O Enforcado', 'O Julgamento'],    file: 'lion.png' },
+      { id: 10,  name: 'Mirana',              t: ['O Carro', 'A Lua', 'A Lua'],                     file: 'mirana.png' },
+      { id: 11,  name: 'Morphling',           t: ['A Temperança', 'A Temperança', 'O Mundo'],       file: 'morphling.png' },
+      { id: 12,  name: 'Necrophos',           t: ['O Papa', 'O Julgamento', 'O Julgamento'],        file: 'necrolyte.png' },
+      { id: 13,  name: 'Puck',                t: ['O Enforcado', 'A Lua', 'O Sol'],                 file: 'puck.png' },
+      { id: 14,  name: 'Pudge',               t: ['O Enforcado', 'O Enforcado', 'A Torre'],         file: 'pudge.png' },
+      { id: 15,  name: 'Razor',               t: ['A Justiça', 'O Julgamento', 'O Julgamento'],     file: 'razor.png' },
+      { id: 16,  name: 'Sand King',           t: ['A Torre', 'A Torre', 'O Mundo'],                 file: 'sand_king.png' },
+      { id: 17,  name: 'Shadow Shaman',       t: ['O Papa', 'O Enforcado', 'A Lua'],                file: 'shadow_shaman.png' },
+      { id: 18,  name: 'Storm Spirit',        t: ['O Carro', 'O Sol', 'O Sol'],                     file: 'storm_spirit.png' },
+      { id: 19,  name: 'Sven',                t: ['O Papa', 'A Justiça', 'A Justiça'],              file: 'sven.png' },
+      { id: 20,  name: 'Tidehunter',          t: ['A Torre', 'A Torre', 'A Lua'],                   file: 'tidehunter.png' },
+      { id: 21,  name: 'Vengeful Spirit',     t: ['A Justiça', 'A Justiça', 'O Enforcado'],         file: 'vengefulspirit.png' },
+      { id: 22,  name: 'Windranger',          t: ['A Imperatriz', 'O Carro', 'O Sol'],              file: 'windrunner.png' },
+      { id: 23,  name: 'Witch Doctor',        t: ['A Temperança', 'O Sol', 'O Julgamento'],         file: 'witch_doctor.png' },
+      { id: 24,  name: 'Zeus',                t: ['O Julgamento', 'O Julgamento', 'O Julgamento'],  file: 'zuus.png' },
+      { id: 25,  name: 'Slardar',             t: ['O Papa', 'A Justiça', 'A Lua'],                  file: 'slardar.png' },
+      { id: 26,  name: 'Enigma',              t: ['A Torre', 'O Mundo', 'O Mundo'],                 file: 'enigma.png' },
+      { id: 27,  name: 'Faceless Void',       t: ['O Enforcado', 'O Enforcado', 'O Mundo'],         file: 'faceless_void.png' },
+      { id: 28,  name: 'Tiny',                t: ['A Torre', 'O Mundo', 'O Mundo'],                 file: 'tiny.png' },
+      { id: 29,  name: 'Viper',               t: ['O Carro', 'A Temperança', 'A Torre'],            file: 'viper.png' },
+      { id: 30,  name: 'Venomancer',          t: ['A Imperatriz', 'A Imperatriz', 'A Temperança'],  file: 'venomancer.png' },
+      { id: 31,  name: 'Clockwerk',           t: ['O Carro', 'A Justiça', 'A Torre'],               file: 'rattletrap.png' },
+      { id: 32,  name: "Nature's Prophet",    t: ['A Imperatriz', 'A Imperatriz', 'O Mundo'],       file: 'furion.png' },
+      { id: 33,  name: 'Dark Seer',           t: ['O Papa', 'O Papa', 'O Mundo'],                   file: 'dark_seer.png' },
+      { id: 34,  name: 'Sniper',              t: ['A Justiça', 'A Justiça', 'O Sol'],               file: 'sniper.png' },
+      { id: 35,  name: 'Pugna',               t: ['O Papa', 'O Papa', 'O Mundo'],                   file: 'pugna.png' },
+      { id: 36,  name: 'Beastmaster',         t: ['A Imperatriz', 'A Imperatriz', 'O Carro'],       file: 'beastmaster.png' },
+      { id: 37,  name: 'Enchantress',         t: ['A Imperatriz', 'A Imperatriz', 'A Imperatriz'],  file: 'enchantress.png' },
+      { id: 38,  name: 'Leshrac',             t: ['A Temperança', 'A Torre', 'O Mundo'],            file: 'leshrac.png' },
+      { id: 39,  name: 'Shadow Fiend',        t: ['A Lua', 'O Julgamento', 'O Julgamento'],         file: 'nevermore.png' },
+      { id: 40,  name: 'Tinker',              t: ['O Carro', 'A Torre', 'O Mundo'],                 file: 'tinker.png' },
+      { id: 41,  name: 'Weaver',              t: ['O Enforcado', 'A Temperança', 'O Mundo'],        file: 'weaver.png' },
+      { id: 42,  name: 'Night Stalker',       t: ['A Torre', 'A Lua', 'A Lua'],                     file: 'night_stalker.png' },
+      { id: 43,  name: 'Ancient Apparition',  t: ['O Julgamento', 'O Mundo', 'O Mundo'],            file: 'ancient_apparition.png' },
+      { id: 44,  name: 'Spectre',             t: ['O Enforcado', 'A Lua', 'O Julgamento'],          file: 'spectre.png' },
+      { id: 45,  name: 'Doom',                t: ['A Torre', 'O Julgamento', 'O Julgamento'],       file: 'doom_bringer.png' },
+      { id: 46,  name: 'Juggernaut',          t: ['O Papa', 'O Papa', 'A Justiça'],                 file: 'juggernaut.png' },
+      { id: 47,  name: 'Bloodseeker',         t: ['O Papa', 'O Papa', 'O Julgamento'],              file: 'bloodseeker.png' },
+      { id: 48,  name: 'Riki',                t: ['O Enforcado', 'A Lua', 'A Lua'],                 file: 'riki.png' },
+      { id: 49,  name: 'Kunkka',              t: ['A Torre', 'O Julgamento', 'O Mundo'],            file: 'kunkka.png' },
+      { id: 50,  name: 'Chen',                t: ['O Papa', 'O Papa', 'O Papa'],                    file: 'chen.png' },
+      { id: 51,  name: 'Queen of Pain',       t: ['A Imperatriz', 'O Enforcado', 'O Enforcado'],    file: 'queenofpain.png' },
+      { id: 52,  name: 'Wraith King',         t: ['A Torre', 'O Julgamento', 'O Julgamento'],       file: 'skeleton_king.png' },
+      { id: 53,  name: 'Broodmother',         t: ['A Imperatriz', 'A Imperatriz', 'O Enforcado'],   file: 'broodmother.png' },
+      { id: 54,  name: 'Huskar',              t: ['O Papa', 'O Enforcado', 'O Enforcado'],          file: 'huskar.png' },
+      { id: 55,  name: 'Jakiro',              t: ['A Temperança', 'A Temperança', 'O Sol'],         file: 'jakiro.png' },
+      { id: 56,  name: 'Batrider',            t: ['O Carro', 'O Carro', 'O Sol'],                   file: 'batrider.png' },
+      { id: 57,  name: 'Omniknight',          t: ['A Justiça', 'A Justiça', 'A Justiça'],           file: 'omniknight.png' },
+      { id: 58,  name: 'Dragon Knight',       t: ['A Justiça', 'A Justiça', 'O Sol'],               file: 'dragon_knight.png' },
+      { id: 59,  name: 'Warlock',             t: ['O Papa', 'O Papa', 'A Torre'],                   file: 'warlock.png' },
+      { id: 60,  name: 'Alchemist',           t: ['A Temperança', 'A Temperança', 'O Sol'],         file: 'alchemist.png' },
+      { id: 61,  name: 'Lifestealer',         t: ['A Justiça', 'O Enforcado', 'O Enforcado'],       file: 'life_stealer.png' },
+      { id: 62,  name: 'Death Prophet',       t: ['A Lua', 'O Julgamento', 'O Julgamento'],         file: 'death_prophet.png' },
+      { id: 63,  name: 'Ursa',                t: ['A Imperatriz', 'A Imperatriz', 'O Carro'],       file: 'ursa.png' },
+      { id: 64,  name: 'Bounty Hunter',       t: ['A Justiça', 'A Justiça', 'A Lua'],               file: 'bounty_hunter.png' },
+      { id: 65,  name: 'Silencer',            t: ['A Justiça', 'A Justiça', 'O Julgamento'],        file: 'silencer.png' },
+      { id: 66,  name: 'Spirit Breaker',      t: ['O Carro', 'O Carro', 'O Carro'],                 file: 'spirit_breaker.png' },
+      { id: 67,  name: 'Invoker',             t: ['A Temperança', 'A Temperança', 'O Mundo'],       file: 'invoker.png' },
+      { id: 68,  name: 'Clinkz',              t: ['O Sol', 'O Julgamento', 'O Julgamento'],         file: 'clinkz.png' },
+      { id: 69,  name: 'Outworld Destroyer',  t: ['A Justiça', 'O Julgamento', 'O Mundo'],          file: 'obsidian_destroyer.png' },
+      { id: 70,  name: 'Bane',                t: ['O Enforcado', 'A Lua', 'A Lua'],                 file: 'bane.png' },
+      { id: 71,  name: 'Shadow Demon',        t: ['O Enforcado', 'A Torre', 'A Lua'],               file: 'shadow_demon.png' },
+      { id: 72,  name: 'Lycan',               t: ['A Imperatriz', 'A Lua', 'A Lua'],                file: 'lycan.png' },
+      { id: 73,  name: 'Lone Druid',          t: ['A Imperatriz', 'A Imperatriz', 'A Temperança'],  file: 'lone_druid.png' },
+      { id: 74,  name: 'Brewmaster',          t: ['A Temperança', 'A Temperança', 'A Temperança'],  file: 'brewmaster.png' },
+      { id: 75,  name: 'Phantom Lancer',      t: ['O Carro', 'A Justiça', 'A Lua'],                 file: 'phantom_lancer.png' },
+      { id: 76,  name: 'Treant Protector',    t: ['A Imperatriz', 'A Imperatriz', 'A Temperança'],  file: 'treant.png' },
+      { id: 77,  name: 'Ogre Magi',           t: ['A Temperança', 'O Sol', 'O Sol'],                file: 'ogre_magi.png' },
+      { id: 78,  name: 'Gyrocopter',          t: ['O Carro', 'O Sol', 'O Julgamento'],              file: 'gyrocopter.png' },
+      { id: 79,  name: 'Chaos Knight',        t: ['O Carro', 'O Carro', 'A Torre'],                 file: 'chaos_knight.png' },
+      { id: 80,  name: 'Phantom Assassin',    t: ['O Papa', 'A Justiça', 'O Julgamento'],           file: 'phantom_assassin.png' },
+      { id: 81,  name: 'Rubick',              t: ['O Papa', 'O Papa', 'A Lua'],                     file: 'rubick.png' },
+      { id: 82,  name: 'Luna',                t: ['A Lua', 'A Lua', 'A Lua'],                       file: 'luna.png' },
+      { id: 83,  name: 'Io',                  t: ['A Imperatriz', 'O Mundo', 'O Mundo'],            file: 'wisp.png' },
+      { id: 84,  name: 'Undying',             t: ['O Enforcado', 'O Julgamento', 'O Julgamento'],   file: 'undying.png' },
+      { id: 85,  name: 'Disruptor',           t: ['O Papa', 'A Justiça', 'A Torre'],                file: 'disruptor.png' },
+      { id: 86,  name: 'Templar Assassin',    t: ['O Papa', 'O Papa', 'A Lua'],                     file: 'templar_assassin.png' },
+      { id: 87,  name: 'Naga Siren',          t: ['A Imperatriz', 'O Enforcado', 'A Lua'],          file: 'naga_siren.png' },
+      { id: 88,  name: 'Nyx Assassin',        t: ['O Papa', 'O Enforcado', 'A Lua'],                file: 'nyx_assassin.png' },
+      { id: 89,  name: 'Keeper of the Light', t: ['O Sol', 'O Sol', 'O Mundo'],                     file: 'keeper_of_the_light.png' },
+      { id: 90,  name: 'Visage',              t: ['A Justiça', 'O Enforcado', 'O Julgamento'],      file: 'visage.png' },
+      { id: 91,  name: 'Meepo',               t: ['O Sol', 'O Mundo', 'O Mundo'],                   file: 'meepo.png' },
+      { id: 92,  name: 'Magnus',              t: ['O Carro', 'A Torre', 'A Torre'],                 file: 'magnataur.png' },
+      { id: 93,  name: 'Centaur Warrunner',   t: ['O Carro', 'O Carro', 'A Justiça'],               file: 'centaur.png' },
+      { id: 94,  name: 'Slark',               t: ['O Carro', 'O Enforcado', 'A Lua'],               file: 'slark.png' },
+      { id: 95,  name: 'Timbersaw',           t: ['O Carro', 'A Torre', 'A Lua'],                   file: 'shredder.png' },
+      { id: 96,  name: 'Medusa',              t: ['A Imperatriz', 'O Enforcado', 'A Lua'],          file: 'medusa.png' },
+      { id: 97,  name: 'Troll Warlord',       t: ['O Carro', 'A Temperança', 'A Torre'],            file: 'troll_warlord.png' },
+      { id: 98,  name: 'Tusk',                t: ['O Carro', 'A Justiça', 'O Sol'],                 file: 'tusk.png' },
+      { id: 99,  name: 'Bristleback',         t: ['O Carro', 'A Torre', 'O Sol'],                   file: 'bristleback.png' },
+      { id: 100, name: 'Skywrath Mage',       t: ['O Papa', 'O Papa', 'A Justiça'],                 file: 'skywrath_mage.png' },
+      { id: 101, name: 'Elder Titan',         t: ['O Mundo', 'O Mundo', 'O Mundo'],                 file: 'elder_titan.png' },
+      { id: 102, name: 'Abaddon',             t: ['O Papa', 'O Enforcado', 'O Julgamento'],         file: 'abaddon.png' },
+      { id: 103, name: 'Ember Spirit',        t: ['A Temperança', 'O Sol', 'O Sol'],                file: 'ember_spirit.png' },
+      { id: 104, name: 'Earth Spirit',        t: ['O Carro', 'A Temperança', 'O Mundo'],            file: 'earth_spirit.png' },
+      { id: 105, name: 'Legion Commander',    t: ['O Carro', 'A Justiça', 'A Justiça'],             file: 'legion_commander.png' },
+      { id: 106, name: 'Phoenix',             t: ['O Sol', 'O Sol', 'O Sol'],                       file: 'phoenix.png' },
+      { id: 107, name: 'Terrorblade',         t: ['O Enforcado', 'O Enforcado', 'A Lua'],           file: 'terrorblade.png' },
+      { id: 108, name: 'Techies',             t: ['A Torre', 'A Torre', 'O Sol'],                   file: 'techies.png' },
+      { id: 109, name: 'Oracle',              t: ['O Papa', 'O Papa', 'O Mundo'],                   file: 'oracle.png' },
+      { id: 110, name: 'Winter Wyvern',       t: ['O Enforcado', 'A Temperança', 'O Mundo'],        file: 'winter_wyvern.png' },
+      { id: 111, name: 'Arc Warden',          t: ['A Temperança', 'O Mundo', 'O Mundo'],            file: 'arc_warden.png' },
+      { id: 112, name: 'Underlord',           t: ['A Torre', 'A Torre', 'O Julgamento'],            file: 'abyssal_underlord.png' },
+      { id: 113, name: 'Monkey King',         t: ['O Enforcado', 'O Enforcado', 'O Enforcado'],     file: 'monkey_king.png' },
+      { id: 114, name: 'Dark Willow',         t: ['A Imperatriz', 'A Imperatriz', 'A Lua'],         file: 'dark_willow.png' },
+      { id: 115, name: 'Pangolier',           t: ['O Carro', 'A Justiça', 'O Sol'],                 file: 'pangolier.png' },
+      { id: 116, name: 'Grimstroke',          t: ['O Papa', 'O Enforcado', 'A Lua'],                file: 'grimstroke.png' },
+      { id: 117, name: 'Marte',               t: ['O Carro', 'O Carro', 'A Justiça'],               file: 'mars.png' },
+      { id: 118, name: 'Snapfire',            t: ['A Imperatriz', 'A Imperatriz', 'O Sol'],         file: 'snapfire.png' },
+      { id: 119, name: 'Void Spirit',         t: ['A Temperança', 'O Mundo', 'O Mundo'],            file: 'void_spirit.png' },
+      { id: 120, name: 'Hoodwink',            t: ['A Imperatriz', 'O Enforcado', 'A Lua'],          file: 'hoodwink.png' },
+      { id: 121, name: 'Dawnbreaker',         t: ['O Sol', 'O Sol', 'O Julgamento'],                file: 'dawnbreaker.png' },
+      { id: 122, name: 'Marci',               t: ['A Imperatriz', 'O Carro', 'O Sol'],              file: 'marci.png' },
+      { id: 123, name: 'Fera Primal',         t: ['O Carro', 'A Torre', 'A Torre'],                 file: 'primal_beast.png' },
+      { id: 124, name: 'Muerta',              t: ['A Lua', 'O Julgamento', 'O Julgamento'],         file: 'muerta.png' },
+      { id: 125, name: 'Mestre Circense',     t: ['O Papa', 'O Sol', 'O Mundo'],                    file: 'ringmaster.png' },
+      { id: 126, name: 'Kez',                 t: ['O Carro', 'A Justiça', 'A Temperança'],          file: 'kez.png' },
+      { id: 127, name: 'Largo',               t: ['A Imperatriz', 'A Temperança', 'O Sol'],         file: 'largo.png' }
     ];
 
-    const VALID_HERO_IDS = new Set(HEROES_DATA.map(h => h.id));
     const HERO_BY_ID = new Map(HEROES_DATA.map(h => [h.id, h]));
+    const VALID_HERO_IDS = new Set(HEROES_DATA.map(h => h.id));
 
-    // Paleta contrastada de 12 cores cósmicas para agrupar visualmente heróis com mesma pontuação (> 0)
+    // Paleta ordenada de cores para pontuações distintas (heróis com a mesma pontuação recebem a mesma cor)
     const SCORE_PALETTE = [
-      '#f5c542', '#38bdf8', '#c084fc', '#34d399',
-      '#f472b6', '#fb923c', '#818cf8', '#2dd4bf',
-      '#fb7185', '#a3e635', '#60a5fa', '#e879f9'
+      '#e5be67', // Dourado Arcano
+      '#34d399', // Esmeralda
+      '#38bdf8', // Safira Celeste
+      '#a78bfa', // Ametista Cósmica
+      '#fb7185', // Carmesim Vivo
+      '#fb923c', // Âmbar Solar
+      '#2dd4bf', // Turquesa Mística
+      '#f472b6', // Magenta Nebulosa
+      '#a3e635', // Lima Etéreo
+      '#60a5fa', // Azul Estelar
+      '#facc15', // Ouro Pálido
+      '#c084fc', // Lavanda Real
+      '#f87171', // Rubi
+      '#22d3ee', // Ciano Astral
+      '#e879f9', // Orquídea
+      '#4ade80'  // Jade
     ];
     const ZERO_SCORE_COLOR = '#64748b';
 
     /* =========================================================================
-       2. UTILITÁRIOS SEGUROS (ESCAPING, SANITIZAÇÃO E FALLBACK DE IMAGENS)
+       2. UTILITÁRIOS DE SEGURANÇA, IMAGENS LOCAIS E FORMATAÇÃO
        ========================================================================= */
+
     function escapeHtml(str) {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -838,116 +905,161 @@
         .trim();
     }
 
-    function clampInt(val, min, max) {
-      const n = Number.parseInt(val, 10);
+    function clampInt(value, min, max) {
+      const n = Math.floor(Number(value));
       if (!Number.isFinite(n)) return min;
-      return Math.min(max, Math.max(min, n));
+      return Math.max(min, Math.min(max, n));
     }
 
     function getInitials(name) {
-      return String(name || '')
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(w => w[0])
-        .join('')
-        .toUpperCase();
+      const parts = String(name || '').trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[1][0]).toUpperCase();
     }
 
-    function createEmptyTicketMap() {
-      const map = Object.create(null);
-      for (const name of HERO_TICKET_NAMES) {
-        map[name] = 0;
-      }
-      return map;
+    function getLocalImgUrl(file, type, useNfd = false) {
+      const folder = type === 'hero' ? 'img/herois' : 'img/bilhetes';
+      const normalized = useNfd ? String(file).normalize('NFD') : String(file);
+      return `${folder}/${encodeURIComponent(normalized)}`;
     }
 
-    function sanitizeTicketMap(raw) {
-      const clean = createEmptyTicketMap();
-      if (!raw || typeof raw !== 'object') return clean;
-      for (const name of HERO_TICKET_NAMES) {
-        if (Object.prototype.hasOwnProperty.call(raw, name)) {
-          clean[name] = clampInt(raw[name], 0, 999);
-        }
-      }
-      return clean;
-    }
+    function handleLocalImgError(img) {
+      const step = Number(img.dataset.errStep || '0');
+      const file = img.dataset.file || '';
+      const type = img.dataset.imgType || 'ticket';
 
-    // Fallback resiliente de imagens locais via listener global (zero onerror inline)
-    function handleLocalImgError(imgEl) {
-      const file = imgEl.dataset.imgFile || '';
-      const type = imgEl.dataset.imgType || 'ticket';
-      const step = Number(imgEl.dataset.step || 1);
-
-      // Para bilhetes com acento/espaço, tenta uma vez a normalização NFD caso o sistema de arquivos use NFD
-      if (type === 'ticket' && file && step === 1) {
+      if (step === 0 && file) {
         const nfdFile = file.normalize('NFD');
         if (nfdFile !== file) {
-          imgEl.dataset.step = '2';
-          imgEl.src = `img/bilhetes/${encodeURIComponent(nfdFile)}`;
+          img.dataset.errStep = '1';
+          img.src = getLocalImgUrl(file, type, true);
           return;
         }
       }
 
-      imgEl.style.display = 'none';
-      const fallback = imgEl.nextElementSibling;
-      if (fallback) {
-        fallback.classList.remove('hidden');
-      }
+      img.dataset.errStep = '2';
+      img.style.display = 'none';
+      const fallback = img.nextElementSibling;
+      if (fallback) fallback.classList.remove('hidden');
     }
 
+    // Listener global para erro de imagens (evita onerror inline)
     document.addEventListener('error', (evt) => {
       const target = evt.target;
-      if (target && target.tagName === 'IMG' && target.dataset.localImg === '1') {
+      if (!target || target.tagName !== 'IMG') return;
+      if (target.dataset.localImg === '1') {
         handleLocalImgError(target);
+        return;
+      }
+      if (target.dataset.emblemImg === '1') {
+        target.style.display = 'none';
+        const fallback = target.nextElementSibling;
+        if (fallback) fallback.classList.remove('hidden');
       }
     }, true);
 
-    function renderLocalImg(file, type, label, sizeClass, fallbackText, accentColor) {
-      const safeLabel = escapeHtml(label);
-      const safeFallback = escapeHtml(fallbackText);
-      const safeColor = /^#[0-9a-fA-F]{6}$/.test(accentColor || '') ? accentColor : '#9b72ff';
-      const safeType = type === 'hero' ? 'hero' : 'ticket';
+    // Garante que o favicon fique em proporção 1:1 (sem esticar nem achatar) quando a imagem original não for quadrada
+    function ensureSquareFavicon(srcUrl) {
+      try {
+        const img = new Image();
+        img.decoding = 'async';
+        img.addEventListener('load', () => {
+          const w = img.naturalWidth;
+          const h = img.naturalHeight;
+          if (!w || !h || w === h) return;
 
-      if (!file || typeof file !== 'string' || file.includes('/') || file.includes('\\') || file.includes('..')) {
-        return `<span class="${sizeClass} rounded-lg flex items-center justify-center text-[11px] font-bold text-arcane-ivory shrink-0 select-none" style="background:${safeColor}2e;border:1px solid ${safeColor}66;">${safeFallback}</span>`;
+          const size = Math.max(w, h);
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+
+          ctx.clearRect(0, 0, size, size);
+          ctx.drawImage(img, Math.round((size - w) / 2), Math.round((size - h) / 2), w, h);
+
+          try {
+            const dataUrl = canvas.toDataURL('image/png');
+            let iconLink = document.querySelector('link[rel="icon"]');
+            if (!iconLink) {
+              iconLink = document.createElement('link');
+              iconLink.rel = 'icon';
+              iconLink.type = 'image/png';
+              document.head.appendChild(iconLink);
+            }
+            iconLink.href = dataUrl;
+          } catch (_securityErr) {
+            // Caso o contexto local bloqueie exportação de canvas, mantém o href original
+          }
+        });
+        img.src = srcUrl;
+      } catch (_err) {
+        // Fallback silencioso mantendo o favicon configurado no HTML
       }
+    }
 
-      const folder = safeType === 'hero' ? 'img/herois' : 'img/bilhetes';
-      const srcUrl = `${folder}/${encodeURIComponent(file)}`;
+    // Deduplicação de opções de partida respeitando a ordem oficial dos bilhetes
+    function getUniqueTurboPairs(hero) {
+      const rawPairs = [
+        [hero.t[0], hero.t[1]],
+        [hero.t[0], hero.t[2]],
+        [hero.t[1], hero.t[2]]
+      ];
+      const seen = new Set();
+      const unique = [];
+      for (const pair of rawPairs) {
+        const sorted = [...pair].sort((a, b) => (TICKET_ORDER_INDEX[a] ?? 99) - (TICKET_ORDER_INDEX[b] ?? 99));
+        const key = `${sorted[0]}|${sorted[1]}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(sorted);
+        }
+      }
+      return unique;
+    }
+
+    function getUniqueLossOptions(hero) {
+      return Array.from(new Set(hero.t)).sort((a, b) => (TICKET_ORDER_INDEX[a] ?? 99) - (TICKET_ORDER_INDEX[b] ?? 99));
+    }
+
+    function renderLocalImg(file, type, label, sizeClass, fallbackText, accentColor) {
+      const url = getLocalImgUrl(file, type, false);
+      const safeLabel = escapeHtml(label);
+      const safeFile = escapeHtml(file);
+      const safeFallback = escapeHtml(fallbackText);
+      const fitClass = type === 'hero' ? 'object-cover' : 'object-contain p-0.5';
+      const bgStyle = `border-color:${accentColor}55; background-color:${accentColor}1a; color:${accentColor};`;
 
       return `
-        <span class="relative inline-flex ${sizeClass} shrink-0 rounded-lg overflow-hidden bg-abyss-950 border border-arcane-gold/25">
-          <img
-            src="${srcUrl}"
-            alt="${safeLabel}"
-            loading="lazy"
-            decoding="async"
-            data-local-img="1"
-            data-img-file="${escapeHtml(file)}"
-            data-img-type="${safeType}"
-            data-step="1"
-            class="w-full h-full object-cover"
-          />
-          <span class="hidden absolute inset-0 flex items-center justify-center text-[10px] font-bold text-arcane-ivory select-none" style="background:${safeColor}33;">
-            ${safeFallback}
-          </span>
+        <span class="relative inline-flex items-center justify-center rounded-lg overflow-hidden bg-abyss-950/90 border border-arcane-gold/20 shrink-0 ${sizeClass}">
+          <img src="${url}" alt="${safeLabel}" loading="lazy" decoding="async"
+            data-local-img="1" data-file="${safeFile}" data-img-type="${type}" data-err-step="0"
+            class="w-full h-full ${fitClass}" />
+          <span class="hidden w-full h-full flex items-center justify-center text-[10px] font-extrabold tracking-tight border rounded-lg" style="${bgStyle}">${safeFallback}</span>
         </span>
       `;
     }
 
     /* =========================================================================
-       3. ESTADO, VALIDAÇÃO RIGOROSA E PERSISTÊNCIA (LOCALSTORAGE)
+       3. ESTADO DA APLICAÇÃO E PERSISTÊNCIA SEGURA (LOCALSTORAGE)
        ========================================================================= */
-    const STORAGE_KEY = 'caos_cosmico_dota2_state_v3';
 
-    function createDefaultHouse(name = 'Casa 1') {
-      return {
-        id: 'house_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-        name: String(name).trim().slice(0, 40) || 'Casa 1',
-        active: true,
-        needs: createEmptyTicketMap()
-      };
+    const STORAGE_KEY = 'caos_cosmico_dota2_state_v2';
+
+    function createEmptyTicketMap() {
+      const map = Object.create(null);
+      for (const name of HERO_TICKET_NAMES) map[name] = 0;
+      return map;
+    }
+
+    function sanitizeTicketMap(raw) {
+      const map = createEmptyTicketMap();
+      if (raw && typeof raw === 'object') {
+        for (const name of HERO_TICKET_NAMES) {
+          map[name] = clampInt(raw[name], 0, 999);
+        }
+      }
+      return map;
     }
 
     function createDefaultState(keepViewPref = 'auto') {
@@ -963,10 +1075,12 @@
         houses: [firstHouse],
         selectedHouseId: 'house_1',
         favorites: [],
+        ignored: [],
         settings: {
           mode: 'normal',      // 'normal' | 'turbo' | 'average'
           winRate: 50,         // 0..100
           onlyFavs: false,
+          hideIgnored: false,
           ticketFilter: '',
           search: '',
           viewPref: ['auto', 'desktop', 'mobile'].includes(keepViewPref) ? keepViewPref : 'auto'
@@ -983,38 +1097,28 @@
         const parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return createDefaultState();
 
-        const def = createDefaultState();
+        const rawHouses = Array.isArray(parsed.houses) && parsed.houses.length > 0
+          ? parsed.houses.slice(0, 20)
+          : [{ id: 'house_1', name: 'Casa 1', active: true, needs: createEmptyTicketMap() }];
+
+        const houses = rawHouses.map((h, i) => ({
+          id: typeof h.id === 'string' && h.id.trim() ? h.id.slice(0, 32) : `house_${i + 1}`,
+          name: typeof h.name === 'string' && h.name.trim() ? h.name.slice(0, 40) : `Casa ${i + 1}`,
+          active: h.active !== false,
+          needs: sanitizeTicketMap(h.needs)
+        }));
+
+        const houseIds = new Set(houses.map(h => h.id));
+        const selectedHouseId = houseIds.has(parsed.selectedHouseId) ? parsed.selectedHouseId : houses[0].id;
         const rawSettings = parsed.settings && typeof parsed.settings === 'object' ? parsed.settings : {};
-
-        // Valida casas
-        let houses = [];
-        if (Array.isArray(parsed.houses)) {
-          houses = parsed.houses.slice(0, 40).map((h, idx) => {
-            if (!h || typeof h !== 'object') return null;
-            const safeId = typeof h.id === 'string' && /^[a-zA-Z0-9_-]{1,50}$/.test(h.id)
-              ? h.id
-              : `house_${idx + 1}`;
-            const safeName = typeof h.name === 'string' && h.name.trim()
-              ? h.name.trim().slice(0, 40)
-              : `Casa ${idx + 1}`;
-            return {
-              id: safeId,
-              name: safeName,
-              active: typeof h.active === 'boolean' ? h.active : true,
-              needs: sanitizeTicketMap(h.needs)
-            };
-          }).filter(Boolean);
-        }
-        if (houses.length === 0) {
-          houses = def.houses;
-        }
-
-        const selectedHouseId = houses.some(h => h.id === parsed.selectedHouseId)
-          ? parsed.selectedHouseId
-          : houses[0].id;
 
         const favorites = Array.isArray(parsed.favorites)
           ? Array.from(new Set(parsed.favorites.map(Number).filter(id => VALID_HERO_IDS.has(id))))
+          : [];
+
+        const favSet = new Set(favorites);
+        const ignored = Array.isArray(parsed.ignored)
+          ? Array.from(new Set(parsed.ignored.map(Number).filter(id => VALID_HERO_IDS.has(id) && !favSet.has(id))))
           : [];
 
         const validMode = ['normal', 'turbo', 'average'].includes(rawSettings.mode) ? rawSettings.mode : 'normal';
@@ -1028,10 +1132,12 @@
           houses,
           selectedHouseId,
           favorites,
+          ignored,
           settings: {
             mode: validMode,
             winRate,
             onlyFavs: Boolean(rawSettings.onlyFavs),
+            hideIgnored: Boolean(rawSettings.hideIgnored),
             ticketFilter: validTicketFilter,
             search: typeof rawSettings.search === 'string' ? rawSettings.search.slice(0, 60) : '',
             viewPref: validView
@@ -1057,10 +1163,12 @@
           })),
           selectedHouseId: state.selectedHouseId,
           favorites: state.favorites,
+          ignored: state.ignored,
           settings: {
             mode: state.settings.mode,
             winRate: state.settings.winRate,
             onlyFavs: state.settings.onlyFavs,
+            hideIgnored: state.settings.hideIgnored,
             ticketFilter: state.settings.ticketFilter,
             search: state.settings.search,
             viewPref: state.settings.viewPref
@@ -1068,83 +1176,199 @@
         };
         localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
       } catch (_err) {
-        // Silencioso caso o navegador bloqueie storage em modo privado restrito
+        // Ignora silenciosamente se storage estiver indisponível (modo privado restrito)
       }
     }
 
     let state = loadState();
 
     /* =========================================================================
-       4. MOTOR MATEMÁTICO EXATO (DÉFICIT, NEGOCIANTE, NORMAL, TURBO E MÉDIA)
+       4. CONTROLE DE VERSÃO (DESKTOP vs MOBILE) E ABAS MOBILE
        ========================================================================= */
+
+    function getEffectiveView() {
+      const pref = state.settings.viewPref;
+      if (pref === 'desktop' || pref === 'mobile') return pref;
+      return window.innerWidth < 960 ? 'mobile' : 'desktop';
+    }
+
+    function applyViewMode() {
+      const effective = getEffectiveView();
+      document.body.classList.toggle('view-desktop', effective === 'desktop');
+      document.body.classList.toggle('view-mobile', effective === 'mobile');
+
+      // Alternância das abas no modo mobile
+      const panelRanking = document.getElementById('panel-ranking');
+      const panelHouses = document.getElementById('panel-houses');
+      const panelInventory = document.getElementById('panel-inventory');
+
+      if (effective === 'mobile') {
+        panelRanking.classList.toggle('mobile-tab-hidden', state.mobileTab !== 'ranking');
+        panelHouses.classList.toggle('mobile-tab-hidden', state.mobileTab !== 'houses');
+        panelInventory.classList.toggle('mobile-tab-hidden', state.mobileTab !== 'inventory');
+      } else {
+        panelRanking.classList.remove('mobile-tab-hidden');
+        panelHouses.classList.remove('mobile-tab-hidden');
+        panelInventory.classList.remove('mobile-tab-hidden');
+      }
+
+      // Atualiza destaque da navegação inferior mobile
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === state.mobileTab;
+        btn.classList.toggle('text-arcane-gold', isActive);
+        btn.classList.toggle('text-arcane-muted', !isActive);
+      });
+
+      updateViewDropdownUI();
+    }
+
+    function updateViewDropdownUI() {
+      const pref = state.settings.viewPref;
+      const effective = getEffectiveView();
+      const iconSlot = document.getElementById('view-icon-slot');
+      const labelSlot = document.getElementById('view-label-slot');
+
+      if (pref === 'desktop') {
+        iconSlot.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`;
+        labelSlot.textContent = 'Desktop';
+      } else if (pref === 'mobile') {
+        iconSlot.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>`;
+        labelSlot.textContent = 'Mobile';
+      } else {
+        iconSlot.innerHTML = effective === 'mobile'
+          ? `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>`
+          : `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`;
+        labelSlot.textContent = 'Auto';
+      }
+
+      document.querySelectorAll('.view-option-btn').forEach(btn => {
+        const isSelected = btn.dataset.view === pref;
+        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
+        const check = btn.querySelector('.view-check');
+        if (check) check.classList.toggle('opacity-0', !isSelected);
+      });
+    }
+
+    function closeViewMenu() {
+      const menu = document.getElementById('view-dropdown-menu');
+      const btn = document.getElementById('btn-view-dropdown');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    /* =========================================================================
+       5. MOTOR MATEMÁTICO: CONSOLIDAÇÃO, NEGOCIANTE E AVALIAÇÃO PROBABILÍSTICA
+       ========================================================================= */
+
     function computeConsolidation() {
-      const need = createEmptyTicketMap();
+      const totalNeeded = createEmptyTicketMap();
+      const missing = createEmptyTicketMap();
+      const surplus = createEmptyTicketMap();
+      let totalNeededCount = 0;
+      let totalMissing = 0;
+      let totalSurplus = 0;
+      let activeHousesCount = 0;
+
       for (const h of state.houses) {
         if (!h.active) continue;
+        activeHousesCount++;
         for (const t of HERO_TICKET_NAMES) {
-          need[t] += clampInt(h.needs[t], 0, 999);
+          const qty = clampInt(h.needs[t], 0, 999);
+          totalNeeded[t] += qty;
+          totalNeededCount += qty;
         }
       }
 
-      const missing = createEmptyTicketMap();
-      const surplus = createEmptyTicketMap();
-      let totalNeed = 0;
-      let totalMissing = 0;
-      let totalSurplus = 0;
-
       for (const t of HERO_TICKET_NAMES) {
-        const n = need[t];
         const inv = clampInt(state.inventory[t], 0, 999);
-        const m = Math.max(0, n - inv);
-        const s = Math.max(0, inv - n);
-        missing[t] = m;
-        surplus[t] = s;
-        totalNeed += n;
-        totalMissing += m;
-        totalSurplus += s;
+        const req = totalNeeded[t];
+        if (req > inv) {
+          missing[t] = req - inv;
+          totalMissing += missing[t];
+        } else {
+          surplus[t] = inv - req;
+          totalSurplus += surplus[t];
+        }
       }
 
-      // Prioridade no Negociante: 1) 6 Sucatas, 2) 3 excedentes iguais, 3) 4 excedentes quaisquer (sobras)
-      const scrapTrades = Math.floor(clampInt(state.scrap, 0, 999) / 6);
-      let trios = 0;
-      let remAfterTrios = 0;
-      for (const t of HERO_TICKET_NAMES) {
-        const s = surplus[t];
-        trios += Math.floor(s / 3);
-        remAfterTrios += s % 3;
-      }
-      const quads = Math.floor(remAfterTrios / 4);
-      const totalTrades = scrapTrades + trios + quads;
+      const missingList = HERO_TICKET_NAMES
+        .filter(t => missing[t] > 0)
+        .map(t => ({ name: t, qty: missing[t] }));
 
       return {
-        need,
+        totalNeeded,
         missing,
         surplus,
-        totalNeed,
+        totalNeededCount,
         totalMissing,
         totalSurplus,
+        activeHousesCount,
+        missingList
+      };
+    }
+
+    function computeMerchantOptions(cons) {
+      const tripleSources = [];
+      let tripleTrades = 0;
+      for (const t of HERO_TICKET_NAMES) {
+        const s = cons.surplus[t] || 0;
+        if (s >= 3) {
+          const count = Math.floor(s / 3);
+          tripleTrades += count;
+          tripleSources.push({ name: t, surplus: s, trades: count });
+        }
+      }
+
+      const any4Trades = Math.floor(cons.totalSurplus / 4);
+      const scrapTrades = Math.floor(clampInt(state.scrap, 0, 999) / 6);
+
+      // Máximo de trocas simultâneas possíveis combinando excedentes (priorizando 3 iguais e sobra em 4 quaisquer) + Sucata
+      let remSurplus = 0;
+      for (const t of HERO_TICKET_NAMES) {
+        remSurplus += (cons.surplus[t] || 0) % 3;
+      }
+      const totalSimultaneousTrades = tripleTrades + Math.floor(remSurplus / 4) + scrapTrades;
+
+      return {
+        tripleSources,
+        tripleTrades,
+        any4Trades,
         scrapTrades,
-        trios,
-        quads,
-        remAfterTrios,
-        totalTrades
+        totalSimultaneousTrades
       };
     }
 
     /**
-     * Avalia o ganho de receber um conjunto `gainedTickets` (1, 2 ou 3 bilhetes).
-     * - Se não falta nenhum bilhete nas casas ativas (totalMissing === 0), retorna 0.
-     * - Cada bilhete que cobre déficit direto vale +1.0 (respeitando multiplicidade).
-     * - Cada bilhete excedente vale +0.25 (regra 4 quaisquer) + bônus suave +0.08
-     *   quando avança/completa uma trinca de excedentes (3 iguais), garantindo que
-     *   3 excedentes valham no máximo 0.99 e nunca superem 1 bilhete direto.
+     * Avalia o ganho útil direto de receber um conjunto `gainedTickets` (1, 2 ou 3 bilhetes):
+     * sum_t min(count_in_S(t), deficit[t]).
      */
-    function evalGain(gainedTickets, missing, surplus, totalMissing) {
+    function evalGain(gainedTickets, missing, totalMissing) {
       if (totalMissing <= 0) return 0;
 
       const remMissing = Object.create(null);
-      const curSurplus = Object.create(null);
       let score = 0;
+
+      for (let i = 0; i < gainedTickets.length; i++) {
+        const t = gainedTickets[i];
+        if (remMissing[t] === undefined) remMissing[t] = missing[t] || 0;
+        if (remMissing[t] > 0) {
+          score += 1.0;
+          remMissing[t] -= 1;
+        }
+      }
+
+      return score;
+    }
+
+    /**
+     * Utilidade secundária usada apenas no desempate: valoriza excedentes que completam
+     * ou aproximam trincas (3 iguais) no Negociante de Bilhetes.
+     */
+    function evalSecondaryUtility(gainedTickets, missing, surplus, totalMissing) {
+      if (totalMissing <= 0) return 0;
+      const remMissing = Object.create(null);
+      const curSurplus = Object.create(null);
+      let util = 0;
 
       for (let i = 0; i < gainedTickets.length; i++) {
         const t = gainedTickets[i];
@@ -1152,16 +1376,14 @@
         if (curSurplus[t] === undefined) curSurplus[t] = surplus[t] || 0;
 
         if (remMissing[t] > 0) {
-          score += 1.0;
           remMissing[t] -= 1;
         } else {
-          const advancesTrio = (curSurplus[t] % 3) > 0;
-          score += 0.25 + (advancesTrio ? 0.08 : 0);
+          util += 0.25 + ((curSurplus[t] % 3) > 0 ? 0.08 : 0);
           curSurplus[t] += 1;
         }
       }
 
-      return score;
+      return util;
     }
 
     function evaluateHero(hero, cons, winRatePct) {
@@ -1170,26 +1392,29 @@
       const [b1, b2, b3] = hero.t;
 
       // Partida Normal
-      const winValN = evalGain([b1, b2, b3], missing, surplus, totalMissing);
+      const winValN = evalGain([b1, b2, b3], missing, totalMissing);
       const lossSlots = [
-        { tickets: [b1], val: evalGain([b1], missing, surplus, totalMissing) },
-        { tickets: [b2], val: evalGain([b2], missing, surplus, totalMissing) },
-        { tickets: [b3], val: evalGain([b3], missing, surplus, totalMissing) }
+        { tickets: [b1], val: evalGain([b1], missing, totalMissing) },
+        { tickets: [b2], val: evalGain([b2], missing, totalMissing) },
+        { tickets: [b3], val: evalGain([b3], missing, totalMissing) }
       ];
       const lossValN = (lossSlots[0].val + lossSlots[1].val + lossSlots[2].val) / 3;
       const scoreNormal = w * winValN + (1 - w) * lossValN;
 
       // Partida Turbo
       const turboPairs = [
-        { tickets: [b1, b2], val: evalGain([b1, b2], missing, surplus, totalMissing) },
-        { tickets: [b1, b3], val: evalGain([b1, b3], missing, surplus, totalMissing) },
-        { tickets: [b2, b3], val: evalGain([b2, b3], missing, surplus, totalMissing) }
+        { tickets: [b1, b2], val: evalGain([b1, b2], missing, totalMissing) },
+        { tickets: [b1, b3], val: evalGain([b1, b3], missing, totalMissing) },
+        { tickets: [b2, b3], val: evalGain([b2, b3], missing, totalMissing) }
       ];
       const winValT = (turboPairs[0].val + turboPairs[1].val + turboPairs[2].val) / 3;
       const scoreTurbo = w * winValT;
 
       // Média
       const scoreAverage = (scoreNormal + scoreTurbo) / 2;
+
+      // Utilidade secundária para desempate inteligente
+      const secondaryUtility = evalSecondaryUtility([b1, b2, b3], missing, surplus, totalMissing);
 
       return {
         hero,
@@ -1200,360 +1425,364 @@
         winValT,
         scoreTurbo,
         turboPairs,
-        scoreAverage
+        scoreAverage,
+        secondaryUtility
       };
     }
 
     /* =========================================================================
-       5. CONTROLE DE VISUALIZAÇÃO (AUTOMÁTICO / DESKTOP / MOBILE)
+       6. RENDERIZAÇÃO DOS PAINÉIS (CASAS, NEGOCIANTE, INVENTÁRIO E RANKING)
        ========================================================================= */
-    function resolveEffectiveView() {
-      if (state.settings.viewPref === 'desktop') return 'desktop';
-      if (state.settings.viewPref === 'mobile') return 'mobile';
-      return window.innerWidth < 960 ? 'mobile' : 'desktop';
+
+    function populateTicketFilterSelect() {
+      const select = document.getElementById('ticket-filter');
+      const current = state.settings.ticketFilter;
+      select.innerHTML = `<option value="">Todos os bilhetes</option>` +
+        HERO_TICKETS.map(t => `<option value="${escapeHtml(t.name)}">${escapeHtml(t.name)}</option>`).join('');
+      select.value = current;
     }
 
-    function applyViewMode() {
-      const effective = resolveEffectiveView();
-      document.body.classList.toggle('view-desktop', effective === 'desktop');
-      document.body.classList.toggle('view-mobile', effective === 'mobile');
-
-      // Atualiza ícone e texto do botão discreto no cabeçalho
-      const iconSlot = document.getElementById('view-icon-slot');
-      const labelSlot = document.getElementById('view-label-slot');
-      const pref = state.settings.viewPref;
-
-      if (effective === 'desktop') {
-        iconSlot.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>`;
-      } else {
-        iconSlot.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg>`;
+    function canUnlockHouse(house) {
+      let hasAnyNeed = false;
+      for (const t of HERO_TICKET_NAMES) {
+        const req = clampInt(house.needs[t], 0, 999);
+        if (req > 0) hasAnyNeed = true;
+        if ((state.inventory[t] || 0) < req) return { ok: false, hasAnyNeed };
       }
-
-      labelSlot.textContent = pref === 'auto' ? 'Auto' : (pref === 'desktop' ? 'Desktop' : 'Mobile');
-
-      // Atualiza marcação de selecionado no dropdown
-      document.querySelectorAll('.view-option-btn').forEach(btn => {
-        const isSelected = btn.dataset.view === pref;
-        btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
-        const check = btn.querySelector('.view-check');
-        if (check) check.classList.toggle('invisible', !isSelected);
-        btn.classList.toggle('text-arcane-gold', isSelected);
-        btn.classList.toggle('text-arcane-ivory/90', !isSelected);
-      });
-
-      applyMobileTabs();
+      return { ok: hasAnyNeed, hasAnyNeed };
     }
 
-    function applyMobileTabs() {
-      const pRanking = document.getElementById('panel-ranking');
-      const pHouses = document.getElementById('panel-houses');
-      const pInventory = document.getElementById('panel-inventory');
-
-      pRanking.classList.toggle('mobile-tab-hidden', state.mobileTab !== 'ranking');
-      pHouses.classList.toggle('mobile-tab-hidden', state.mobileTab !== 'houses');
-      pInventory.classList.toggle('mobile-tab-hidden', state.mobileTab !== 'inventory');
-
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === state.mobileTab;
-        btn.classList.toggle('text-arcane-gold', active);
-        btn.classList.toggle('text-arcane-muted', !active);
-      });
-    }
-
-    function closeViewDropdown() {
-      const menu = document.getElementById('view-dropdown-menu');
-      const btn = document.getElementById('btn-view-dropdown');
-      menu.classList.add('hidden');
-      btn.setAttribute('aria-expanded', 'false');
-    }
-
-    /* =========================================================================
-       6. TOASTS E MODAIS (SEM ALERT / CONFIRM NATIVOS)
-       ========================================================================= */
-    function showToast(msg, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const styleMap = {
-        success: 'bg-emerald-950/95 border-emerald-400/50 text-emerald-100',
-        warning: 'bg-amber-950/95 border-arcane-gold/55 text-amber-100',
-        error:   'bg-rose-950/95 border-arcane-crimsonBright/60 text-rose-100',
-        info:    'bg-abyss-800/95 border-arcane-gold/40 text-arcane-ivory'
-      };
-      el.className = `pointer-events-auto px-3.5 py-2.5 rounded-xl border shadow-2xl text-xs font-medium backdrop-blur transition-all duration-300 translate-y-2 opacity-0 ${styleMap[type] || styleMap.info}`;
-      el.textContent = msg;
-      container.appendChild(el);
-      requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
-      setTimeout(() => {
-        el.classList.add('opacity-0', 'translate-y-2');
-        setTimeout(() => el.remove(), 300);
-      }, 2800);
-    }
-
-    function openModal(title, bodyHtml, footerHtml) {
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').innerHTML = bodyHtml;
-      document.getElementById('modal-footer').innerHTML = footerHtml;
-      const overlay = document.getElementById('modal-overlay');
-      overlay.classList.remove('hidden');
-      overlay.classList.add('flex');
-    }
-
-    function closeModal() {
-      const overlay = document.getElementById('modal-overlay');
-      overlay.classList.add('hidden');
-      overlay.classList.remove('flex');
-    }
-
-    /* =========================================================================
-       7. RENDERIZAÇÃO DOS COMPONENTES
-       ========================================================================= */
-    function renderTicketFilterOptions() {
-      const sel = document.getElementById('ticket-filter');
-      const current = state.settings.ticketFilter || '';
-      sel.innerHTML = `<option value="">Todos os bilhetes</option>` +
-        HERO_TICKETS.map(t => `<option value="${escapeHtml(t.name)}" ${current === t.name ? 'selected' : ''}>${escapeHtml(t.name)}</option>`).join('');
-    }
-
-    // 7.1 Casas Alvo
+    // 6.1 Casas do Mapa
     function renderHouses(cons) {
-      if (!state.houses.some(h => h.id === state.selectedHouseId)) {
-        state.selectedHouseId = state.houses[0].id;
-      }
-
-      // Abas de seleção das casas
       const tabsEl = document.getElementById('houses-tabs');
       tabsEl.innerHTML = state.houses.map(h => {
         const isSel = h.id === state.selectedHouseId;
-        const total = HERO_TICKET_NAMES.reduce((sum, t) => sum + clampInt(h.needs[t], 0, 999), 0);
-        const canUnlock = total > 0 && HERO_TICKET_NAMES.every(t => clampInt(state.inventory[t], 0, 999) >= clampInt(h.needs[t], 0, 999));
+        const houseTotal = HERO_TICKET_NAMES.reduce((sum, t) => sum + (h.needs[t] || 0), 0);
+        const unlockInfo = canUnlockHouse(h);
+        const statusDot = !h.active
+          ? `<span class="w-2 h-2 rounded-full bg-slate-500 shrink-0" title="Pausada"></span>`
+          : (unlockInfo.ok
+            ? `<span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0" title="Pronta para desbloquear"></span>`
+            : `<span class="w-2 h-2 rounded-full bg-arcane-gold shrink-0" title="Ativa"></span>`);
 
         return `
-          <div data-action="select-house" data-house-id="${escapeHtml(h.id)}"
-            class="min-h-[42px] flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer transition select-none
-            ${isSel
-              ? 'bg-arcane-violet/25 border-arcane-gold/60 text-arcane-ivory shadow-sm'
-              : 'bg-abyss-950/75 border-arcane-gold/18 text-arcane-muted hover:text-arcane-ivory'}">
-            <input type="checkbox" ${h.active ? 'checked' : ''}
-              data-action="toggle-house-active" data-house-id="${escapeHtml(h.id)}"
-              aria-label="Ativar ou pausar ${escapeHtml(h.name)}"
-              class="w-4 h-4 accent-arcane-gold cursor-pointer" />
-            <span class="max-w-[130px] truncate">${escapeHtml(h.name)}</span>
-            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${canUnlock ? 'bg-emerald-500/25 text-emerald-300' : 'bg-abyss-700 text-arcane-muted'}">${total}</span>
+          <button type="button" data-action="select-house" data-house-id="${escapeHtml(h.id)}"
+            class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 max-w-full ${
+              isSel
+                ? 'bg-arcane-gold/20 border-arcane-gold text-arcane-gold'
+                : 'bg-abyss-950/80 border-arcane-gold/20 text-arcane-muted hover:text-arcane-ivory hover:border-arcane-gold/45'
+            }">
+            ${statusDot}
+            <span class="truncate max-w-[130px]">${escapeHtml(h.name)}</span>
+            <span class="text-[10px] opacity-75">(${houseTotal})</span>
+          </button>
+        `;
+      }).join('');
+
+      const activeHouse = state.houses.find(h => h.id === state.selectedHouseId) || state.houses[0];
+      const editorEl = document.getElementById('active-house-editor');
+      const unlockCheck = canUnlockHouse(activeHouse);
+
+      const ticketRowsHtml = HERO_TICKETS.map(t => {
+        const val = clampInt(activeHouse.needs[t.name], 0, 999);
+        const inv = clampInt(state.inventory[t.name], 0, 999);
+        const hasVal = val > 0;
+        const satisfied = hasVal && inv >= val;
+
+        return `
+          <div class="flex items-center justify-between gap-2 px-2 py-1.5 rounded-xl border transition ${
+            satisfied
+              ? 'bg-emerald-950/35 border-emerald-500/40'
+              : (hasVal ? 'bg-abyss-800/90 border-arcane-gold/40' : 'bg-abyss-950/60 border-arcane-gold/12')
+          }">
+            <div class="flex items-center gap-2 min-w-0">
+              ${renderLocalImg(t.file, 'ticket', t.name, 'w-7 h-7', t.glyph, t.color)}
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-arcane-ivory truncate">${escapeHtml(t.name)}</div>
+                <div class="text-[10px] ${satisfied ? 'text-emerald-300' : 'text-arcane-muted'}">Inv: ${inv}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-action="step-house-need" data-house-id="${escapeHtml(activeHouse.id)}" data-ticket="${escapeHtml(t.name)}" data-delta="-1"
+                aria-label="Diminuir ${escapeHtml(t.name)}"
+                class="min-w-[36px] min-h-[36px] rounded-lg bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/20 text-arcane-ivory font-bold text-sm transition flex items-center justify-center">−</button>
+              <input type="number" min="0" max="999" value="${val}"
+                data-input-action="set-house-need" data-house-id="${escapeHtml(activeHouse.id)}" data-ticket="${escapeHtml(t.name)}"
+                aria-label="Quantidade necessária de ${escapeHtml(t.name)}"
+                class="w-11 min-h-[36px] rounded-lg bg-abyss-950 border border-arcane-gold/25 text-center text-xs font-bold text-arcane-ivory focus:outline-none focus:border-arcane-gold" />
+              <button type="button" data-action="step-house-need" data-house-id="${escapeHtml(activeHouse.id)}" data-ticket="${escapeHtml(t.name)}" data-delta="1"
+                aria-label="Aumentar ${escapeHtml(t.name)}"
+                class="min-w-[36px] min-h-[36px] rounded-lg bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/20 text-arcane-gold font-bold text-sm transition flex items-center justify-center">+</button>
+            </div>
           </div>
         `;
       }).join('');
 
-      // Editor da casa selecionada
-      const house = state.houses.find(h => h.id === state.selectedHouseId);
-      const houseTotal = HERO_TICKET_NAMES.reduce((sum, t) => sum + clampInt(house.needs[t], 0, 999), 0);
-      const canUnlock = houseTotal > 0 && HERO_TICKET_NAMES.every(t => clampInt(state.inventory[t], 0, 999) >= clampInt(house.needs[t], 0, 999));
-
-      const editorEl = document.getElementById('active-house-editor');
       editorEl.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-arcane-gold/20">
-          <input id="house-name-input" type="text" maxlength="40" data-house-id="${escapeHtml(house.id)}" aria-label="Nome da casa"
-            class="min-h-[42px] flex-1 min-w-[130px] bg-abyss-950 border border-arcane-gold/25 rounded-xl px-3 py-1.5 text-sm font-bold text-arcane-ivory focus:outline-none focus:border-arcane-gold" />
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-action="unlock-house" data-house-id="${escapeHtml(house.id)}" ${canUnlock ? '' : 'disabled'}
-              class="min-h-[42px] px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1
-              ${canUnlock
-                ? 'bg-emerald-500 hover:bg-emerald-400 text-abyss-950 shadow-lg shadow-emerald-500/20 cursor-pointer'
-                : 'bg-abyss-800 text-arcane-muted/50 border border-arcane-gold/15 cursor-not-allowed'}">
-              🔓 Desbloquear
-            </button>
-            <button type="button" data-action="remove-house" data-house-id="${escapeHtml(house.id)}"
-              aria-label="Remover casa" title="Remover casa"
-              class="min-h-[42px] min-w-[42px] rounded-xl bg-arcane-crimson/15 hover:bg-arcane-crimson/30 border border-arcane-crimson/35 text-rose-200 text-xs font-bold transition">
+        <div class="flex items-center gap-2">
+          <input type="text" maxlength="40" value="${escapeHtml(activeHouse.name)}"
+            data-input-action="rename-house" data-house-id="${escapeHtml(activeHouse.id)}"
+            aria-label="Nome da casa"
+            class="flex-1 min-w-0 min-h-[40px] px-3 py-1.5 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs font-bold text-arcane-ivory focus:outline-none focus:border-arcane-gold" />
+          <button type="button" data-action="toggle-house-active" data-house-id="${escapeHtml(activeHouse.id)}"
+            class="min-h-[40px] px-2.5 rounded-xl text-[11px] font-bold border transition shrink-0 ${
+              activeHouse.active
+                ? 'bg-emerald-500/15 border-emerald-400/45 text-emerald-200 hover:bg-emerald-500/25'
+                : 'bg-slate-800/80 border-slate-600 text-slate-300 hover:bg-slate-700'
+            }">
+            ${activeHouse.active ? 'Ativa' : 'Pausada'}
+          </button>
+          ${state.houses.length > 1 ? `
+            <button type="button" data-action="delete-house" data-house-id="${escapeHtml(activeHouse.id)}" title="Remover casa" aria-label="Remover casa"
+              class="min-w-[40px] min-h-[40px] rounded-xl bg-arcane-crimson/15 hover:bg-arcane-crimson/30 border border-arcane-crimson/40 text-rose-200 text-xs font-bold transition flex items-center justify-center shrink-0">
               ✕
             </button>
-          </div>
+          ` : ''}
         </div>
 
-        <div class="grid grid-cols-1 gap-1.5">
-          ${HERO_TICKETS.map(t => {
-            const val = clampInt(house.needs[t.name], 0, 999);
-            return `
-              <div class="flex items-center justify-between gap-2 p-2 rounded-xl border transition
-                ${val > 0 ? 'bg-abyss-800/95 border-arcane-gold/45' : 'bg-abyss-950/55 border-arcane-gold/12'}">
-                <div class="flex items-center gap-2 min-w-0">
-                  ${renderLocalImg(t.file, 'ticket', t.name, 'w-7 h-7', t.glyph, t.color)}
-                  <span class="text-xs font-medium truncate ${val > 0 ? 'text-arcane-ivory' : 'text-arcane-muted'}">${escapeHtml(t.name)}</span>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  <button type="button" data-action="change-house-need" data-house-id="${escapeHtml(house.id)}" data-ticket="${escapeHtml(t.name)}" data-delta="-1"
-                    aria-label="Diminuir ${escapeHtml(t.name)}"
-                    class="w-10 h-10 rounded-xl bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/20 text-arcane-ivory font-bold text-base transition">-</button>
-                  <span class="w-7 text-center text-xs font-extrabold ${val > 0 ? 'text-arcane-gold' : 'text-arcane-muted/60'}">${val}</span>
-                  <button type="button" data-action="change-house-need" data-house-id="${escapeHtml(house.id)}" data-ticket="${escapeHtml(t.name)}" data-delta="1"
-                    aria-label="Aumentar ${escapeHtml(t.name)}"
-                    class="w-10 h-10 rounded-xl bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/20 text-arcane-ivory font-bold text-base transition">+</button>
-                </div>
-              </div>
-            `;
-          }).join('')}
+        <div class="grid grid-cols-1 gap-1.5 max-h-[320px] overflow-y-auto pr-0.5">
+          ${ticketRowsHtml}
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-arcane-gold/15">
+          <button type="button" data-action="clear-house-needs" data-house-id="${escapeHtml(activeHouse.id)}"
+            class="min-h-[38px] px-3 rounded-xl bg-abyss-800 hover:bg-abyss-700 border border-arcane-gold/20 text-[11px] font-semibold text-arcane-muted hover:text-arcane-ivory transition">
+            Zerar casa
+          </button>
+          <button type="button" data-action="unlock-house" data-house-id="${escapeHtml(activeHouse.id)}"
+            ${unlockCheck.ok ? '' : 'disabled'}
+            class="min-h-[38px] px-3.5 rounded-xl text-xs font-bold border transition ${
+              unlockCheck.ok
+                ? 'bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-400/60 text-emerald-200 cursor-pointer'
+                : 'bg-abyss-950/60 border-arcane-gold/15 text-arcane-muted/50 cursor-not-allowed'
+            }">
+            ✓ Desbloquear Casa
+          </button>
         </div>
       `;
 
-      // Atribuição segura do valor do input (sem risco de quebra de atributo)
-      const nameInput = document.getElementById('house-name-input');
-      if (nameInput) nameInput.value = house.name;
+      // Resumo de faltantes consolidado
+      const badgeEl = document.getElementById('houses-missing-badge');
+      const stripEl = document.getElementById('houses-missing-strip');
 
-      // Resumo de faltantes (Casas + Faixa Mobile)
-      document.getElementById('houses-missing-badge').textContent =
-        cons.totalMissing > 0
-          ? `Faltam ${cons.totalMissing}`
-          : (cons.totalNeed > 0 ? 'Tudo pronto ✓' : 'Nenhum definido');
-
-      const missingTickets = HERO_TICKETS.filter(t => cons.missing[t.name] > 0);
-      const missingHtml = missingTickets.length === 0
-        ? `<span class="text-xs text-arcane-muted">${cons.totalNeed > 0 ? 'Você já possui todos os bilhetes das casas ativas!' : 'Adicione bilhetes em uma Casa para calcular o ranking.'}</span>`
-        : missingTickets.map(t => `
-            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-950/55 border border-emerald-400/45 text-xs font-bold text-emerald-100 shrink-0">
-              ${renderLocalImg(t.file, 'ticket', t.name, 'w-5 h-5', t.glyph, t.color)}
-              <span>${escapeHtml(t.name)}</span>
-              <span class="px-1.5 rounded bg-emerald-500/25 text-emerald-200">×${cons.missing[t.name]}</span>
-            </span>
-          `).join('');
-
-      document.getElementById('houses-missing-strip').innerHTML = missingHtml;
-      document.getElementById('mobile-missing-chips').innerHTML = missingHtml;
-
-      // Badge na aba Mobile Casas
-      const badgeMissing = document.getElementById('nav-badge-missing');
-      if (cons.totalMissing > 0) {
-        badgeMissing.textContent = String(cons.totalMissing);
-        badgeMissing.classList.remove('hidden');
-        badgeMissing.classList.add('flex');
+      if (cons.totalNeededCount === 0) {
+        badgeEl.textContent = 'Nenhum definido';
+        stripEl.innerHTML = `<span class="text-[11px] text-arcane-muted">Defina os bilhetes necessários acima para calcular o ranking.</span>`;
+      } else if (cons.totalMissing === 0) {
+        badgeEl.textContent = 'Tudo pronto!';
+        stripEl.innerHTML = `<span class="text-xs font-semibold text-emerald-300">✦ Você já tem todos os bilhetes das casas ativas!</span>`;
       } else {
-        badgeMissing.classList.add('hidden');
-        badgeMissing.classList.remove('flex');
+        badgeEl.textContent = `Faltam ${cons.totalMissing}`;
+        stripEl.innerHTML = cons.missingList.map(m => {
+          const tm = TICKET_BY_NAME[m.name];
+          return `
+            <span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-emerald-950/45 border border-emerald-400/45 text-[11px] font-semibold text-emerald-100">
+              ${renderLocalImg(tm.file, 'ticket', m.name, 'w-4 h-4', tm.glyph, tm.color)}
+              <span>${escapeHtml(m.name)}</span>
+              <strong class="text-emerald-300">×${m.qty}</strong>
+            </span>
+          `;
+        }).join('');
       }
     }
 
-    // 7.2 Inventário & Negociante de Bilhetes
-    function renderInventoryAndMerchant(cons) {
-      const mCard = document.getElementById('merchant-card');
-      const canFinish = cons.totalMissing > 0 && cons.totalTrades >= cons.totalMissing;
+    // 6.2 Assistente do Negociante de Bilhetes
+    function renderMerchant(cons) {
+      const card = document.getElementById('merchant-card');
+      const m = computeMerchantOptions(cons);
+      const canTrade = m.totalSimultaneousTrades > 0;
 
-      mCard.innerHTML = `
-        <div class="flex items-start justify-between gap-2">
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="font-display text-base font-bold text-arcane-ivory flex items-center gap-2">
-              <span class="text-arcane-gold">⚖️</span> Negociante de Bilhetes
+              <span class="text-arcane-gold">✦</span> Negociante de Bilhetes
             </h2>
-            <p class="text-[11px] text-arcane-muted mt-0.5 leading-relaxed">
-              ${cons.totalTrades > 0
-                ? (canFinish
-                    ? `<span class="text-emerald-300 font-semibold">Você já pode completar todas as casas ativas agora com ${cons.totalTrades} troca(s)!</span>`
-                    : `Você tem <strong class="text-arcane-gold">${cons.totalTrades} troca(s) livre(s)</strong> usando apenas Sucata e excedentes.`)
-                : 'Troque 6 Sucatas, 3 iguais ou 4 quaisquer por 1 bilhete à sua escolha.'}
-            </p>
+            <p class="text-[11px] text-arcane-muted">Usa apenas excedentes (além das casas ativas) ou Sucata.</p>
           </div>
-          <span class="px-2.5 py-1 rounded-xl bg-abyss-950 border border-arcane-gold/30 text-xs font-extrabold ${cons.totalTrades > 0 ? 'text-arcane-gold' : 'text-arcane-muted'} shrink-0">
-            ${cons.totalTrades}
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${
+            canTrade
+              ? 'bg-arcane-gold/20 border-arcane-gold/60 text-arcane-gold'
+              : 'bg-abyss-950 border-arcane-gold/20 text-arcane-muted'
+          }">
+            ${m.totalSimultaneousTrades} troca${m.totalSimultaneousTrades === 1 ? '' : 's'}
           </span>
         </div>
 
-        <div class="grid grid-cols-3 gap-2 text-center text-[11px]">
-          <div class="tarot-subpanel rounded-xl p-2">
-            <div class="text-arcane-muted">6 Sucatas</div>
-            <div class="text-sm font-extrabold ${cons.scrapTrades > 0 ? 'text-arcane-gold' : 'text-arcane-muted/50'}">${cons.scrapTrades}</div>
-          </div>
-          <div class="tarot-subpanel rounded-xl p-2">
-            <div class="text-arcane-muted">3 Iguais</div>
-            <div class="text-sm font-extrabold ${cons.trios > 0 ? 'text-arcane-gold' : 'text-arcane-muted/50'}">${cons.trios}</div>
-          </div>
-          <div class="tarot-subpanel rounded-xl p-2">
-            <div class="text-arcane-muted">4 Quaisquer</div>
-            <div class="text-sm font-extrabold ${cons.quads > 0 ? 'text-arcane-gold' : 'text-arcane-muted/50'}">${cons.quads}</div>
-          </div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-action="open-trade" data-trade-type="triple" ${m.tripleTrades > 0 ? '' : 'disabled'}
+            class="min-h-[62px] p-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-0.5 ${
+              m.tripleTrades > 0
+                ? 'bg-arcane-gold/15 hover:bg-arcane-gold/25 border-arcane-gold/50 text-arcane-ivory cursor-pointer'
+                : 'bg-abyss-950/60 border-arcane-gold/12 text-arcane-muted/50 cursor-not-allowed'
+            }">
+            <span class="text-[11px] font-bold">3 Iguais</span>
+            <span class="text-xs font-extrabold ${m.tripleTrades > 0 ? 'text-arcane-gold' : ''}">${m.tripleTrades} disp.</span>
+          </button>
+
+          <button type="button" data-action="open-trade" data-trade-type="any4" ${m.any4Trades > 0 ? '' : 'disabled'}
+            class="min-h-[62px] p-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-0.5 ${
+              m.any4Trades > 0
+                ? 'bg-arcane-violet/15 hover:bg-arcane-violet/25 border-arcane-violet/50 text-arcane-ivory cursor-pointer'
+                : 'bg-abyss-950/60 border-arcane-gold/12 text-arcane-muted/50 cursor-not-allowed'
+            }">
+            <span class="text-[11px] font-bold">4 Quaisquer</span>
+            <span class="text-xs font-extrabold ${m.any4Trades > 0 ? 'text-arcane-violet' : ''}">${m.any4Trades} disp.</span>
+          </button>
+
+          <button type="button" data-action="open-trade" data-trade-type="scrap" ${m.scrapTrades > 0 ? '' : 'disabled'}
+            class="min-h-[62px] p-2 rounded-xl border text-center transition flex flex-col items-center justify-center gap-0.5 ${
+              m.scrapTrades > 0
+                ? 'bg-emerald-500/15 hover:bg-emerald-500/25 border-emerald-400/50 text-arcane-ivory cursor-pointer'
+                : 'bg-abyss-950/60 border-arcane-gold/12 text-arcane-muted/50 cursor-not-allowed'
+            }">
+            <span class="text-[11px] font-bold">6 Sucatas</span>
+            <span class="text-xs font-extrabold ${m.scrapTrades > 0 ? 'text-emerald-300' : ''}">${m.scrapTrades} disp.</span>
+          </button>
         </div>
 
-        ${cons.totalTrades > 0 ? `
-          <div class="flex flex-wrap gap-2 pt-0.5">
-            ${cons.scrapTrades > 0 ? `<button type="button" data-action="open-trade" data-trade-type="scrap" class="flex-1 min-h-[42px] px-2.5 py-2 rounded-xl bg-arcane-gold/18 hover:bg-arcane-gold/28 border border-arcane-gold/50 text-arcane-gold text-xs font-bold transition">Usar 6 Sucatas</button>` : ''}
-            ${cons.trios > 0 ? `<button type="button" data-action="open-trade" data-trade-type="trio" class="flex-1 min-h-[42px] px-2.5 py-2 rounded-xl bg-arcane-gold/18 hover:bg-arcane-gold/28 border border-arcane-gold/50 text-arcane-gold text-xs font-bold transition">Trocar 3 Iguais</button>` : ''}
-            ${cons.quads > 0 ? `<button type="button" data-action="open-trade" data-trade-type="quad" class="flex-1 min-h-[42px] px-2.5 py-2 rounded-xl bg-arcane-gold/18 hover:bg-arcane-gold/28 border border-arcane-gold/50 text-arcane-gold text-xs font-bold transition">Trocar 4 Sobras</button>` : ''}
+        ${cons.totalMissing > 0 && canTrade ? `
+          <div class="text-[11px] text-arcane-gold/95 bg-arcane-gold/10 border border-arcane-gold/30 rounded-xl px-3 py-2">
+            ✦ Você pode obter até <strong>${Math.min(m.totalSimultaneousTrades, cons.totalMissing)}</strong> dos <strong>${cons.totalMissing}</strong> bilhetes faltantes agora mesmo!
           </div>
         ` : ''}
       `;
+    }
 
-      // Badge na aba Mobile Inventário
-      const badgeTrades = document.getElementById('nav-badge-trades');
-      if (cons.totalTrades > 0) {
-        badgeTrades.textContent = String(cons.totalTrades);
-        badgeTrades.classList.remove('hidden');
-        badgeTrades.classList.add('flex');
-      } else {
-        badgeTrades.classList.add('hidden');
-        badgeTrades.classList.remove('flex');
-      }
-
-      // Grid do Inventário na ORDEM EXATA dos 12 bilhetes
-      document.getElementById('inventory-grid').innerHTML = TICKETS_DATA.map(t => {
+    // 6.3 Inventário & Sucata (Ordem oficial dos 12 bilhetes)
+    function renderInventory(cons) {
+      const grid = document.getElementById('inventory-grid');
+      grid.innerHTML = TICKETS_DATA.map(t => {
         const isScrap = Boolean(t.isScrap);
         const val = isScrap ? clampInt(state.scrap, 0, 999) : clampInt(state.inventory[t.name], 0, 999);
-        const surplusVal = isScrap ? 0 : (cons.surplus[t.name] || 0);
-        const needVal = isScrap ? 0 : (cons.need[t.name] || 0);
+        const miss = isScrap ? 0 : (cons.missing[t.name] || 0);
+        const surp = isScrap ? 0 : (cons.surplus[t.name] || 0);
+
+        let subLabel = '';
+        if (isScrap) {
+          subLabel = val >= 6
+            ? `<span class="text-emerald-300 font-semibold">${Math.floor(val / 6)} troca(s) pronta(s)</span>`
+            : `<span class="text-arcane-muted">${val}/6 para trocar</span>`;
+        } else if (miss > 0) {
+          subLabel = `<span class="text-rose-300 font-semibold">Falta ${miss}</span>`;
+        } else if (surp > 0) {
+          subLabel = `<span class="text-arcane-gold/90">Excedente: ${surp}</span>`;
+        } else {
+          subLabel = `<span class="text-arcane-muted">Equilibrado</span>`;
+        }
 
         return `
-          <div class="flex items-center justify-between gap-2 p-2 rounded-xl border transition
-            ${isScrap
-              ? 'bg-arcane-gold/10 border-arcane-gold/35'
-              : val > 0 ? 'bg-abyss-800/95 border-arcane-violet/45' : 'bg-abyss-950/60 border-arcane-gold/14'}">
+          <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl border transition ${
+            isScrap
+              ? 'bg-abyss-900/95 border-slate-500/35 mt-1'
+              : (miss > 0 ? 'bg-abyss-900/85 border-arcane-crimson/35' : 'bg-abyss-950/65 border-arcane-gold/14')
+          }">
             <div class="flex items-center gap-2.5 min-w-0">
               ${renderLocalImg(t.file, 'ticket', t.name, 'w-8 h-8', t.glyph, t.color)}
               <div class="min-w-0">
-                <div class="text-xs font-semibold truncate ${isScrap ? 'text-arcane-gold' : 'text-arcane-ivory'}">${escapeHtml(t.name)}</div>
-                <div class="text-[10px] ${surplusVal > 0 ? 'text-arcane-gold font-semibold' : 'text-arcane-muted'}">
-                  ${isScrap ? '6 Sucatas = 1 à escolha' : (surplusVal > 0 ? `+${surplusVal} excedente(s)` : `Necessário: ${needVal}`)}
-                </div>
+                <div class="text-xs font-bold text-arcane-ivory truncate">${escapeHtml(t.name)}</div>
+                <div class="text-[10px]">${subLabel}</div>
               </div>
             </div>
-
             <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-action="${isScrap ? 'change-scrap' : 'change-inv'}" data-ticket="${escapeHtml(t.name)}" data-delta="-1"
-                aria-label="Diminuir ${escapeHtml(t.name)}"
-                class="w-10 h-10 rounded-xl bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/20 text-arcane-ivory font-bold text-base transition">-</button>
-              <input type="number" inputmode="numeric" min="0" max="999" value="${val}"
-                data-action="${isScrap ? 'set-scrap' : 'set-inv'}" data-ticket="${escapeHtml(t.name)}"
-                aria-label="Quantidade de ${escapeHtml(t.name)}"
-                class="w-12 h-10 text-center rounded-xl bg-abyss-950 border border-arcane-gold/25 text-arcane-ivory text-sm font-bold focus:outline-none focus:border-arcane-gold" />
-              <button type="button" data-action="${isScrap ? 'change-scrap' : 'change-inv'}" data-ticket="${escapeHtml(t.name)}" data-delta="1"
-                aria-label="Aumentar ${escapeHtml(t.name)}"
-                class="w-10 h-10 rounded-xl bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/20 text-arcane-ivory font-bold text-base transition">+</button>
+              <button type="button" data-action="step-inv" data-ticket="${escapeHtml(t.name)}" data-delta="-1"
+                aria-label="Diminuir ${escapeHtml(t.name)} no inventário"
+                class="min-w-[38px] min-h-[38px] rounded-lg bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/20 text-arcane-ivory font-bold text-sm transition flex items-center justify-center">−</button>
+              <input type="number" min="0" max="999" value="${val}"
+                data-input-action="set-inv" data-ticket="${escapeHtml(t.name)}"
+                aria-label="Quantidade de ${escapeHtml(t.name)} no inventário"
+                class="w-12 min-h-[38px] rounded-lg bg-abyss-950 border border-arcane-gold/25 text-center text-xs font-bold text-arcane-ivory focus:outline-none focus:border-arcane-gold" />
+              <button type="button" data-action="step-inv" data-ticket="${escapeHtml(t.name)}" data-delta="1"
+                aria-label="Aumentar ${escapeHtml(t.name)} no inventário"
+                class="min-w-[38px] min-h-[38px] rounded-lg bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/20 text-arcane-gold font-bold text-sm transition flex items-center justify-center">+</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    // 7.3 Ranking dos 127 Heróis (Coluna Única Dinâmica + Cores Iguais por Pontuação)
+    // 6.4 Faixa Mobile de Faltantes e Badges da Barra Inferior
+    function renderMobileHelpers(cons) {
+      const chipsEl = document.getElementById('mobile-missing-chips');
+      if (cons.totalNeededCount === 0) {
+        chipsEl.innerHTML = `<span class="text-[11px] text-arcane-muted">Toque em "Editar Casas" para definir os bilhetes necessários.</span>`;
+      } else if (cons.totalMissing === 0) {
+        chipsEl.innerHTML = `<span class="text-[11px] font-semibold text-emerald-300">✦ Nenhum bilhete faltando para as casas ativas!</span>`;
+      } else {
+        chipsEl.innerHTML = cons.missingList.map(m => {
+          const tm = TICKET_BY_NAME[m.name];
+          return `
+            <span class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-emerald-950/50 border border-emerald-400/50 text-[11px] font-semibold text-emerald-100 shrink-0">
+              ${renderLocalImg(tm.file, 'ticket', m.name, 'w-4 h-4', tm.glyph, tm.color)}
+              <span>${escapeHtml(m.name)}</span>
+              <strong class="text-emerald-300">×${m.qty}</strong>
+            </span>
+          `;
+        }).join('');
+      }
+
+      const missBadge = document.getElementById('nav-badge-missing');
+      if (cons.totalMissing > 0) {
+        missBadge.textContent = cons.totalMissing > 99 ? '99+' : String(cons.totalMissing);
+        missBadge.classList.remove('hidden');
+        missBadge.classList.add('inline-flex');
+      } else {
+        missBadge.classList.add('hidden');
+        missBadge.classList.remove('inline-flex');
+      }
+
+      const merchant = computeMerchantOptions(cons);
+      const tradeBadge = document.getElementById('nav-badge-trades');
+      if (merchant.totalSimultaneousTrades > 0) {
+        tradeBadge.textContent = merchant.totalSimultaneousTrades > 99 ? '99+' : String(merchant.totalSimultaneousTrades);
+        tradeBadge.classList.remove('hidden');
+        tradeBadge.classList.add('inline-flex');
+      } else {
+        tradeBadge.classList.add('hidden');
+        tradeBadge.classList.remove('inline-flex');
+      }
+    }
+
+    // 6.5 Ranking dos 127 Heróis (Coluna Única Dinâmica + Cores Iguais por Pontuação)
     function renderRanking(cons) {
-      const { mode, winRate, onlyFavs, ticketFilter, search } = state.settings;
+      const { mode, winRate, onlyFavs, hideIgnored, ticketFilter, search } = state.settings;
 
       // Botões de modo
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        const active = btn.dataset.mode === mode;
-        btn.className = `mode-btn min-h-[42px] px-3 py-1.5 rounded-lg text-xs font-bold transition ${
-          active
-            ? 'bg-gradient-to-r from-arcane-goldDeep to-arcane-gold text-abyss-950 shadow'
-            : 'text-arcane-muted hover:text-arcane-ivory'
-        }`;
+      ['normal', 'turbo', 'average'].forEach(m => {
+        const btn = document.getElementById(`btn-mode-${m}`);
+        const isActive = mode === m;
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        btn.className = isActive
+          ? 'min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap bg-gradient-to-b from-arcane-gold to-arcane-goldDeep text-abyss-950 shadow'
+          : 'min-h-[40px] px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap text-arcane-muted hover:text-arcane-ivory';
       });
 
+      // Cabeçalho dinâmico de coluna única
       const colHeader = document.getElementById('ranking-col-header');
       if (mode === 'normal') colHeader.textContent = 'Partida Normal';
       else if (mode === 'turbo') colHeader.textContent = 'Partida Turbo';
-      else colHeader.textContent = 'Média (N / T)';
+      else colHeader.textContent = 'Média (N • T)';
 
-      document.getElementById('winrate-slider').value = String(winRate);
+      // Slider de taxa de vitória
       document.getElementById('winrate-label').textContent = `${winRate}%`;
+      document.getElementById('winrate-slider').value = String(winRate);
 
+      // Botão Só favoritos
       const favBtn = document.getElementById('btn-only-favs');
+      favBtn.setAttribute('aria-pressed', onlyFavs ? 'true' : 'false');
       favBtn.className = onlyFavs
-        ? 'w-full min-h-[44px] px-3 py-2 rounded-xl bg-arcane-gold/20 border border-arcane-gold text-xs font-bold text-arcane-gold transition flex items-center justify-center gap-1.5'
-        : 'w-full min-h-[44px] px-3 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs font-semibold text-arcane-muted hover:text-arcane-gold hover:border-arcane-gold/60 transition flex items-center justify-center gap-1.5';
+        ? 'w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-arcane-gold/20 border border-arcane-gold text-xs font-bold text-arcane-gold transition flex items-center justify-center gap-1.5'
+        : 'w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs font-semibold text-arcane-muted hover:text-arcane-gold hover:border-arcane-gold/60 transition flex items-center justify-center gap-1.5';
+
+      // Botão Ocultar ignorados
+      const ignoredCount = state.ignored.length;
+      const hideIgnoredBtn = document.getElementById('btn-hide-ignored');
+      const hideIgnoredLabel = document.getElementById('hide-ignored-label');
+      hideIgnoredBtn.setAttribute('aria-pressed', hideIgnored ? 'true' : 'false');
+      hideIgnoredLabel.textContent = ignoredCount > 0 ? `Ocultar ignorados (${ignoredCount})` : 'Ocultar ignorados';
+      hideIgnoredBtn.className = hideIgnored
+        ? 'w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-arcane-crimson/20 border border-arcane-crimsonBright text-xs font-bold text-rose-200 transition flex items-center justify-center gap-1.5'
+        : 'w-full min-h-[44px] px-2.5 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs font-semibold text-arcane-muted hover:text-rose-200 hover:border-arcane-crimson/60 transition flex items-center justify-center gap-1.5';
 
       // Avalia todos os 127 heróis
       const evaluated = HEROES_DATA.map(hero => {
@@ -1568,37 +1797,42 @@
         };
       });
 
-      // Ordenação decrescente pela pontuação ativa (desempate secundário por vitória e nome)
+      // Ordenação decrescente: pontuação primária -> ganho na vitória do modo -> utilidade secundária -> nome
       evaluated.sort((a, b) => {
         if (Math.abs(b.activeScore - a.activeScore) > 1e-9) return b.activeScore - a.activeScore;
         const winA = mode === 'normal' ? a.winValN : (mode === 'turbo' ? a.winValT : (a.winValN + a.winValT) / 2);
         const winB = mode === 'normal' ? b.winValN : (mode === 'turbo' ? b.winValT : (b.winValN + b.winValT) / 2);
         if (Math.abs(winB - winA) > 1e-9) return winB - winA;
+        if (Math.abs(b.secondaryUtility - a.secondaryUtility) > 1e-9) return b.secondaryUtility - a.secondaryUtility;
         return a.hero.name.localeCompare(b.hero.name, 'pt-BR');
       });
 
       // Mapa de cores por pontuação distinta (score.toFixed(3)):
-      // Mesma pontuação > 0 => exatamente a mesma cor; pontuação 0.000 => cor neutra #64748b.
+      // Heróis com a mesma pontuação sempre compartilham exatamente a mesma cor.
       const colorByScoreKey = Object.create(null);
       let paletteIdx = 0;
+      let maxScore = 0;
       for (const item of evaluated) {
-        if (item.activeScore <= 0.0005) {
-          colorByScoreKey[item.scoreKey] = ZERO_SCORE_COLOR;
-        } else if (!colorByScoreKey[item.scoreKey]) {
-          colorByScoreKey[item.scoreKey] = SCORE_PALETTE[paletteIdx % SCORE_PALETTE.length];
-          paletteIdx++;
+        if (item.activeScore > maxScore) maxScore = item.activeScore;
+        if (colorByScoreKey[item.scoreKey] === undefined) {
+          if (item.activeScore <= 1e-9) {
+            colorByScoreKey[item.scoreKey] = ZERO_SCORE_COLOR;
+          } else {
+            colorByScoreKey[item.scoreKey] = SCORE_PALETTE[paletteIdx % SCORE_PALETTE.length];
+            paletteIdx++;
+          }
         }
       }
 
-      // Filtragem preservando a posição real e a cor original da pontuação
       const normQuery = normalizeSearch(search);
       const filtered = evaluated
         .map((item, idx) => ({
           ...item,
           rank: idx + 1,
-          scoreColor: colorByScoreKey[item.scoreKey] || ZERO_SCORE_COLOR
+          scoreColor: colorByScoreKey[item.scoreKey]
         }))
         .filter(item => {
+          if (hideIgnored && state.ignored.includes(item.hero.id)) return false;
           if (onlyFavs && !state.favorites.includes(item.hero.id)) return false;
           if (ticketFilter && !item.hero.t.includes(ticketFilter)) return false;
           if (normQuery) {
@@ -1617,87 +1851,85 @@
         return;
       }
 
+      const barMax = maxScore > 0 ? maxScore : 1;
+
       listEl.innerHTML = filtered.map(item => {
         const { hero, rank, scoreColor } = item;
         const isFav = state.favorites.includes(hero.id);
+        const isIgnored = state.ignored.includes(hero.id);
         const isExp = state.expandedHeroId === hero.id;
 
-        // Chips dos 3 bilhetes (respeitando a quantidade que realmente falta)
-        const remM = Object.create(null);
+        // Chips dos 3 bilhetes (destacando somente até a quantidade que realmente falta)
+        const remMissing = Object.create(null);
         const chipsHtml = hero.t.map(tName => {
-          const meta = TICKET_BY_NAME[tName] || { file: '', glyph: '?', color: '#94a3b8' };
-          if (remM[tName] === undefined) remM[tName] = cons.missing[tName] || 0;
-          let isNeeded = false;
-          if (remM[tName] > 0) {
-            isNeeded = true;
-            remM[tName] -= 1;
-          }
+          if (remMissing[tName] === undefined) remMissing[tName] = cons.missing[tName] || 0;
+          const isNeeded = remMissing[tName] > 0;
+          if (isNeeded) remMissing[tName] -= 1;
+          const tm = TICKET_BY_NAME[tName];
 
           return `
-            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg border border-arcane-gold/18 bg-abyss-950/75 ${isNeeded ? 'ticket-chip-missing' : ''}" title="${escapeHtml(tName)}">
-              ${renderLocalImg(meta.file, 'ticket', tName, 'w-5 h-5', meta.glyph, meta.color)}
-              <span class="hero-ticket-name text-[11px] font-medium text-arcane-ivory/90 max-w-[92px] truncate">${escapeHtml(tName)}</span>
+            <span title="${escapeHtml(tName)}${isNeeded ? ' (Faltante)' : ''}"
+              class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-lg bg-abyss-950/85 border border-arcane-gold/18 text-[11px] font-medium text-arcane-ivory/90 ${isNeeded ? 'ticket-chip-missing' : ''}">
+              ${renderLocalImg(tm.file, 'ticket', tName, 'w-5 h-5', tm.glyph, tm.color)}
+              <span class="hero-ticket-name whitespace-nowrap">${escapeHtml(tName)}</span>
             </span>
           `;
         }).join('');
 
-        // Coluna única dinâmica (com cor da pontuação no número e na barra)
-        let metricHtml = '';
+        // Coluna única dinâmica conforme o modo ativo
+        const pct = maxScore > 0 ? Math.max(0, Math.min(100, (item.activeScore / barMax) * 100)) : 0;
+        let subMetricHtml = '';
         if (mode === 'normal') {
-          const pct = Math.min(100, (item.scoreNormal / 3) * 100);
-          metricHtml = `
-            <div class="text-right min-w-[104px] sm:min-w-[138px] shrink-0">
-              <div class="text-base sm:text-lg font-extrabold leading-tight" style="color:${scoreColor};">${item.scoreNormal.toFixed(2)}</div>
-              <div class="w-full h-1.5 bg-abyss-950/90 rounded-full overflow-hidden my-1 border border-white/5">
-                <div class="h-full rounded-full transition-all" style="width:${pct}%;background-color:${scoreColor};"></div>
-              </div>
-              <div class="text-[10px] sm:text-[11px] text-arcane-muted whitespace-nowrap">
-                Vit: <strong class="text-arcane-ivory">${item.winValN.toFixed(2)}</strong> • Der: ${item.lossValN.toFixed(2)}
-              </div>
-            </div>
-          `;
+          subMetricHtml = `Vit ${item.winValN.toFixed(2)} • Der ${item.lossValN.toFixed(2)}`;
         } else if (mode === 'turbo') {
-          const pct = Math.min(100, (item.scoreTurbo / 2) * 100);
-          metricHtml = `
-            <div class="text-right min-w-[104px] sm:min-w-[138px] shrink-0">
-              <div class="text-base sm:text-lg font-extrabold leading-tight" style="color:${scoreColor};">${item.scoreTurbo.toFixed(2)}</div>
-              <div class="w-full h-1.5 bg-abyss-950/90 rounded-full overflow-hidden my-1 border border-white/5">
-                <div class="h-full rounded-full transition-all" style="width:${pct}%;background-color:${scoreColor};"></div>
-              </div>
-              <div class="text-[10px] sm:text-[11px] text-arcane-muted whitespace-nowrap">
-                Vit: <strong class="text-arcane-ivory">${item.winValT.toFixed(2)}</strong> • Der: 0
-              </div>
-            </div>
-          `;
+          subMetricHtml = `Vit ${item.winValT.toFixed(2)} • Der 0.00`;
         } else {
-          // Modo Média: apenas UMA coluna com resumo rápido (N / T)
-          const pct = Math.min(100, (item.scoreAverage / 2.5) * 100);
-          metricHtml = `
-            <div class="text-right min-w-[104px] sm:min-w-[138px] shrink-0">
-              <div class="text-base sm:text-lg font-extrabold leading-tight" style="color:${scoreColor};">${item.scoreAverage.toFixed(2)}</div>
-              <div class="w-full h-1.5 bg-abyss-950/90 rounded-full overflow-hidden my-1 border border-white/5">
-                <div class="h-full rounded-full transition-all" style="width:${pct}%;background-color:${scoreColor};"></div>
-              </div>
-              <div class="text-[10px] sm:text-[11px] text-arcane-muted whitespace-nowrap">
-                N: <strong class="text-arcane-ivory">${item.scoreNormal.toFixed(2)}</strong> • T: <strong class="text-arcane-ivory">${item.scoreTurbo.toFixed(2)}</strong>
-              </div>
-            </div>
-          `;
+          subMetricHtml = `N: ${item.scoreNormal.toFixed(2)} • T: ${item.scoreTurbo.toFixed(2)}`;
         }
 
+        const metricHtml = `
+          <div class="text-right min-w-[104px] sm:min-w-[138px] shrink-0 space-y-1">
+            <div class="text-sm sm:text-base font-extrabold leading-none tabular-nums" style="color:${scoreColor};">
+              ${item.activeScore.toFixed(2)}
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-abyss-950/90 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-200" style="width:${pct.toFixed(1)}%; background-color:${scoreColor};"></div>
+            </div>
+            <div class="text-[10px] text-arcane-muted leading-none tabular-nums whitespace-nowrap">
+              ${subMetricHtml}
+            </div>
+          </div>
+        `;
+
         return `
-          <article class="rounded-xl border border-arcane-gold/18 transition overflow-hidden"
+          <article class="rounded-xl border border-arcane-gold/18 transition overflow-hidden ${isIgnored ? 'hero-row-ignored' : ''}"
             style="border-left: 4px solid ${scoreColor}; background-color: ${scoreColor}14;">
             <div data-action="toggle-expand" data-hero-id="${hero.id}"
               class="p-2.5 sm:p-3 flex items-center justify-between gap-2 sm:gap-3 cursor-pointer hover:bg-white/[0.03] transition">
-              <div class="flex items-center gap-2 min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 sm:gap-2 min-w-0 flex-1">
                 <span class="w-7 text-center text-xs font-bold text-arcane-muted shrink-0">#${rank}</span>
-                <button type="button" data-action="toggle-favorite" data-hero-id="${hero.id}"
-                  aria-label="${isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}"
-                  class="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-base shrink-0 transition ${isFav ? 'text-arcane-gold' : 'text-arcane-muted/40 hover:text-arcane-gold/80'}">
-                  ★
-                </button>
-                ${renderLocalImg(hero.file, 'hero', hero.name, 'w-11 h-8 sm:w-14 sm:h-9', getInitials(hero.name), '#9b72ff')}
+                <div class="flex items-center gap-0.5 shrink-0">
+                  <button type="button" data-action="toggle-favorite" data-hero-id="${hero.id}"
+                    aria-pressed="${isFav ? 'true' : 'false'}"
+                    aria-label="${isFav ? 'Remover dos favoritos' : 'Favoritar herói'}"
+                    title="${isFav ? 'Remover dos favoritos' : 'Favoritar herói'}"
+                    class="min-w-[34px] min-h-[36px] flex items-center justify-center rounded-lg text-base shrink-0 transition ${isFav ? 'text-arcane-gold' : 'text-arcane-muted/40 hover:text-arcane-gold/80'}">
+                    ★
+                  </button>
+                  <button type="button" data-action="toggle-ignored" data-hero-id="${hero.id}"
+                    aria-pressed="${isIgnored ? 'true' : 'false'}"
+                    aria-label="${isIgnored ? 'Remover dos ignorados' : 'Ignorar herói'}"
+                    title="${isIgnored ? 'Remover dos ignorados' : 'Ignorar herói'}"
+                    class="min-w-[34px] min-h-[36px] flex items-center justify-center rounded-lg shrink-0 transition ${isIgnored ? 'text-arcane-crimsonBright bg-arcane-crimson/20 border border-arcane-crimson/45' : 'text-arcane-muted/40 hover:text-rose-300/80'}">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9"></circle>
+                      <line x1="5.6" y1="5.6" x2="18.4" y2="18.4"></line>
+                    </svg>
+                  </button>
+                </div>
+                <span class="hero-portrait-wrap inline-flex shrink-0">
+                  ${renderLocalImg(hero.file, 'hero', hero.name, 'w-11 h-8 sm:w-14 sm:h-9', getInitials(hero.name), '#9b72ff')}
+                </span>
                 <div class="min-w-0 flex-1 space-y-1">
                   <div class="font-bold text-xs sm:text-sm text-arcane-ivory truncate">${escapeHtml(hero.name)}</div>
                   <div class="hero-tickets-wrap flex flex-wrap items-center">${chipsHtml}</div>
@@ -1714,6 +1946,15 @@
 
     function renderExpandedHeroPanel(item) {
       const { hero } = item;
+      const uniqueTurboPairs = getUniqueTurboPairs(hero);
+      const uniqueLossOpts = getUniqueLossOptions(hero);
+      const directTurboText = uniqueTurboPairs.length === 1
+        ? `Registro direto: +2× ${uniqueTurboPairs[0][0]}`
+        : '';
+      const directLossText = uniqueLossOpts.length === 1
+        ? `Registro direto: +1× ${uniqueLossOpts[0]}`
+        : '';
+
       return `
         <div class="px-3 pb-3.5 pt-2.5 border-t border-arcane-gold/18 bg-abyss-950/75 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
@@ -1754,16 +1995,19 @@
 
           <div class="flex flex-wrap gap-2">
             <button type="button" data-action="record-normal-win" data-hero-id="${hero.id}"
-              class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-bold transition">
-              + Vit. Normal (+3)
+              class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-200 text-xs font-bold transition flex flex-col items-center justify-center leading-tight">
+              <span>+ Vit. Normal (+3)</span>
+              <span class="text-[10px] font-medium text-emerald-300/80 mt-0.5">Registro direto</span>
             </button>
             <button type="button" data-action="open-turbo-win" data-hero-id="${hero.id}"
-              class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-arcane-violet/20 hover:bg-arcane-violet/30 border border-arcane-violet/50 text-violet-200 text-xs font-bold transition">
-              + Vit. Turbo (+2)
+              class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-arcane-violet/20 hover:bg-arcane-violet/30 border border-arcane-violet/50 text-violet-200 text-xs font-bold transition flex flex-col items-center justify-center leading-tight">
+              <span>+ Vit. Turbo (+2)</span>
+              ${directTurboText ? `<span class="text-[10px] font-medium text-violet-200/80 mt-0.5">${escapeHtml(directTurboText)}</span>` : ''}
             </button>
             <button type="button" data-action="open-normal-loss" data-hero-id="${hero.id}"
-              class="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/25 text-arcane-ivory text-xs font-bold transition">
-              + Der. Normal (+1)
+              class="flex-1 min-h-[44px] px-3 py-2 rounded-xl bg-abyss-700 hover:bg-abyss-600 border border-arcane-gold/25 text-arcane-ivory text-xs font-bold transition flex flex-col items-center justify-center leading-tight">
+              <span>+ Der. Normal (+1)</span>
+              ${directLossText ? `<span class="text-[10px] font-medium text-arcane-muted mt-0.5">${escapeHtml(directLossText)}</span>` : ''}
             </button>
           </div>
         </div>
@@ -1771,41 +2015,76 @@
     }
 
     function renderAll() {
-      const cons = computeConsolidation();
-      renderTicketFilterOptions();
-      renderHouses(cons);
-      renderInventoryAndMerchant(cons);
-      renderRanking(cons);
-      applyViewMode();
       saveState();
+      applyViewMode();
+      const cons = computeConsolidation();
+      renderHouses(cons);
+      renderMerchant(cons);
+      renderInventory(cons);
+      renderMobileHelpers(cons);
+      renderRanking(cons);
     }
 
     /* =========================================================================
-       8. MODAIS INTERATIVOS (AJUDA, RESET, TROCAS E REGISTRO DE PARTIDAS)
+       7. TOASTS E MODAIS (SEM ALERT / CONFIRM NATIVOS)
        ========================================================================= */
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-400/60 text-emerald-100',
+        error:   'bg-rose-950/95 border-rose-400/60 text-rose-100',
+        info:    'bg-abyss-800/95 border-arcane-gold/55 text-arcane-ivory'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto rounded-xl border px-3.5 py-2.5 text-xs font-semibold shadow-2xl transition-opacity duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function openModal(title, bodyHtml, footerHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('modal-footer').innerHTML = footerHtml || '';
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
     function openHelpModal() {
       const body = `
         <div class="space-y-3 text-xs sm:text-sm">
           <div>
-            <h4 class="font-bold text-arcane-gold mb-1">1. Como usar rapidamente</h4>
-            <p class="text-arcane-ivory/85">Em <strong>Casas do Mapa</strong>, informe os bilhetes pedidos pelas casas que deseja abrir (adicione novas casas para bifurcações). Em <strong>Inventário</strong>, coloque os bilhetes e Sucatas que você já tem. O ranking ordena automaticamente todos os 127 heróis.</p>
+            <h4 class="font-bold text-arcane-gold mb-1">1. Como usar</h4>
+            <p class="text-arcane-ivory/85">Informe nas <strong>Casas do Mapa</strong> os bilhetes exigidos para avançar no Parque Sombrio (adicione novas casas se houver bifurcação) e atualize seu <strong>Inventário &amp; Sucata</strong>. O ranking dos 127 heróis é recalculado em tempo real.</p>
           </div>
           <div>
             <h4 class="font-bold text-arcane-gold mb-1">2. Como a pontuação é calculada</h4>
             <ul class="list-disc pl-4 space-y-1 text-arcane-ivory/85">
-              <li><strong>Bilhete faltante direto:</strong> vale <strong>+1.00</strong> (respeitando a quantidade que realmente falta).</li>
-              <li><strong>Bilhete excedente (Negociante):</strong> vale <strong>+0.25</strong> como moeda de troca (4 quaisquer) com pequeno bônus <strong>+0.08</strong> se avançar uma trinca (3 iguais), nunca superando 1 bilhete direto.</li>
-              <li><strong>Partida Normal:</strong> vitória dá os 3 bilhetes; derrota dá 1 aleatório (1/3 cada), ponderados pela sua Taxa de Vitória.</li>
-              <li><strong>Partida Turbo:</strong> vitória dá 2 dos 3 bilhetes aleatoriamente (média dos 3 pares); derrota dá 0.</li>
+              <li><strong>Ganho útil direto:</strong> cada bilhete recebido que cobre um déficit das casas ativas vale <strong>+1.00</strong> (respeitando a quantidade que realmente falta).</li>
+              <li><strong>Partida Normal:</strong> vitória dá os 3 bilhetes; derrota dá 1 aleatório (média dos 3 slots), ponderados pela sua Taxa de Vitória.</li>
+              <li><strong>Partida Turbo:</strong> vitória dá 2 dos 3 bilhetes aleatoriamente (média exata dos 3 pares); derrota dá 0.</li>
               <li><strong>Média:</strong> média aritmética simples entre Normal e Turbo.</li>
+              <li><strong>Desempate inteligente:</strong> ganho na vitória do modo, utilidade secundária para trocas no Negociante e ordem alfabética.</li>
             </ul>
           </div>
           <div>
-            <h4 class="font-bold text-arcane-gold mb-1">3. Cores iguais no ranking</h4>
-            <p class="text-arcane-ivory/85">Heróis destacados com a <strong>mesma cor</strong> possuem exatamente a <strong>mesma pontuação</strong> naquela visualização, facilitando escolher qualquer um deles com igual eficiência.</p>
+            <h4 class="font-bold text-arcane-gold mb-1">3. Favoritos, Ignorados e Cores</h4>
+            <p class="text-arcane-ivory/85">Heróis destacados com a <strong>mesma cor</strong> possuem exatamente a <strong>mesma pontuação</strong>. Você pode marcar heróis como <strong>Favoritos (★)</strong> ou <strong>Ignorados (⊘)</strong> — nunca ambos ao mesmo tempo — e usar os filtros para focar apenas nos heróis que prefere jogar.</p>
           </div>
           <div class="tarot-subpanel rounded-xl p-3 text-xs text-arcane-muted">
-            <strong class="text-arcane-ivory">Privacidade:</strong> todos os seus dados ficam salvos apenas localmente no navegador do seu dispositivo — sem cadastro, sem servidor e sem rastreamento.
+            <strong class="text-arcane-ivory">Privacidade:</strong> todos os seus dados ficam salvos exclusivamente no <code class="text-arcane-gold">localStorage</code> do seu navegador, sem envio para servidores externos.
           </div>
         </div>
       `;
@@ -1816,36 +2095,49 @@
       );
     }
 
-    function openResetConfirmModal() {
+    function openResetModal() {
       openModal(
-        'Resetar Casas e Inventário',
-        '<p class="text-xs sm:text-sm text-arcane-ivory/90">Deseja zerar todos os bilhetes do inventário (incluindo Sucata), limpar a busca e apagar todas as casas mantendo apenas <strong>Casa 1</strong> zerada?</p>',
-        `<button type="button" data-action="close-modal" class="min-h-[42px] px-4 py-2 rounded-xl bg-abyss-700 hover:bg-abyss-600 text-arcane-ivory text-xs font-bold">Cancelar</button>
-         <button type="button" data-action="do-reset-all" class="min-h-[42px] px-4 py-2 rounded-xl bg-arcane-crimson hover:bg-arcane-crimsonBright text-white text-xs font-bold">Sim, resetar</button>`
+        'Resetar bilhetes e casas?',
+        `<p class="text-xs sm:text-sm text-arcane-ivory/90">Esta ação vai zerar todo o inventário e a Sucata, apagar todas as casas extras e restaurar apenas <strong>Casa 1</strong> zerada. Seus favoritos, ignorados e preferência de visualização serão mantidos.</p>`,
+        `
+          <button type="button" data-action="close-modal" class="min-h-[42px] px-4 py-2 rounded-xl bg-abyss-700 text-arcane-ivory text-xs font-bold">Cancelar</button>
+          <button type="button" data-action="do-reset-all" class="min-h-[42px] px-4 py-2 rounded-xl bg-arcane-crimson hover:bg-arcane-crimsonBright text-white text-xs font-bold">Sim, resetar</button>
+        `
       );
     }
 
     function openClearInventoryModal() {
       openModal(
-        'Zerar Inventário',
-        '<p class="text-xs sm:text-sm text-arcane-ivory/90">Deseja zerar os 11 bilhetes e a Sucata do seu inventário?</p>',
-        `<button type="button" data-action="close-modal" class="min-h-[42px] px-4 py-2 rounded-xl bg-abyss-700 hover:bg-abyss-600 text-arcane-ivory text-xs font-bold">Cancelar</button>
-         <button type="button" data-action="do-clear-inventory" class="min-h-[42px] px-4 py-2 rounded-xl bg-arcane-crimson hover:bg-arcane-crimsonBright text-white text-xs font-bold">Zerar</button>`
+        'Zerar inventário?',
+        `<p class="text-xs sm:text-sm text-arcane-ivory/90">Todos os 11 bilhetes do inventário e a Sucata serão definidos para <strong>0</strong>. Suas casas configuradas permanecerão intactas.</p>`,
+        `
+          <button type="button" data-action="close-modal" class="min-h-[42px] px-4 py-2 rounded-xl bg-abyss-700 text-arcane-ivory text-xs font-bold">Cancelar</button>
+          <button type="button" data-action="do-clear-inventory" class="min-h-[42px] px-4 py-2 rounded-xl bg-arcane-crimson hover:bg-arcane-crimsonBright text-white text-xs font-bold">Zerar inventário</button>
+        `
       );
     }
 
     function openTurboWinModal(heroId) {
       const hero = HERO_BY_ID.get(heroId);
       if (!hero) return;
-      const pairs = [
-        [hero.t[0], hero.t[1]],
-        [hero.t[0], hero.t[2]],
-        [hero.t[1], hero.t[2]]
-      ];
+      const uniquePairs = getUniqueTurboPairs(hero);
+
+      // Registro direto quando todas as combinações resultam no mesmo par (ex.: 3 bilhetes iguais)
+      if (uniquePairs.length === 1) {
+        const pair = uniquePairs[0];
+        pair.forEach(t => {
+          state.inventory[t] = clampInt((state.inventory[t] || 0) + 1, 0, 999);
+        });
+        closeModal();
+        renderAll();
+        showToast(`Vitória Turbo com ${hero.name}! +2× ${pair[0]} adicionados.`, 'success');
+        return;
+      }
+
       const body = `
         <p class="text-xs text-arcane-muted">Escolha qual par de bilhetes você recebeu na vitória Turbo com <strong class="text-arcane-ivory">${escapeHtml(hero.name)}</strong>:</p>
         <div class="space-y-2 pt-1">
-          ${pairs.map((pair, idx) => `
+          ${uniquePairs.map((pair, idx) => `
             <button type="button" data-action="apply-match" data-match-type="turbo" data-hero-id="${hero.id}" data-choice-idx="${idx}"
               class="w-full min-h-[48px] p-2.5 rounded-xl bg-abyss-800 hover:bg-abyss-600 border border-arcane-gold/25 flex items-center justify-between gap-2 transition">
               <div class="flex items-center gap-2 flex-wrap">
@@ -1869,10 +2161,22 @@
     function openNormalLossModal(heroId) {
       const hero = HERO_BY_ID.get(heroId);
       if (!hero) return;
+      const uniqueOptions = getUniqueLossOptions(hero);
+
+      // Registro direto quando os 3 bilhetes do herói são idênticos
+      if (uniqueOptions.length === 1) {
+        const ticket = uniqueOptions[0];
+        state.inventory[ticket] = clampInt((state.inventory[ticket] || 0) + 1, 0, 999);
+        closeModal();
+        renderAll();
+        showToast(`Derrota Normal com ${hero.name}! +1× ${ticket} adicionado.`, 'success');
+        return;
+      }
+
       const body = `
         <p class="text-xs text-arcane-muted">Escolha qual bilhete você recebeu na derrota Normal com <strong class="text-arcane-ivory">${escapeHtml(hero.name)}</strong>:</p>
         <div class="space-y-2 pt-1">
-          ${hero.t.map((tName, idx) => {
+          ${uniqueOptions.map((tName, idx) => {
             const tm = TICKET_BY_NAME[tName];
             return `
               <button type="button" data-action="apply-match" data-match-type="loss" data-hero-id="${hero.id}" data-choice-idx="${idx}"
@@ -1895,121 +2199,129 @@
 
     function openTradeModal(tradeType) {
       const cons = computeConsolidation();
-      const titleMap = {
-        scrap: 'Trocar 6 Bilhetes de Sucata',
-        trio:  'Trocar 3 Excedentes Iguais',
-        quad:  'Trocar 4 Excedentes Quaisquer'
-      };
-      if (!titleMap[tradeType]) return;
+      const m = computeMerchantOptions(cons);
+      const defaultReceive = cons.missingList.length > 0 ? cons.missingList[0].name : HERO_TICKET_NAMES[0];
 
-      // Mantém a ordem oficial, priorizando os que faltam no topo
-      const orderedChoices = [
-        ...HERO_TICKETS.filter(t => cons.missing[t.name] > 0),
-        ...HERO_TICKETS.filter(t => cons.missing[t.name] === 0)
-      ];
+      const receiveOptionsHtml = HERO_TICKETS.map(t => {
+        const miss = cons.missing[t.name] || 0;
+        const suffix = miss > 0 ? ` (Falta ${miss})` : '';
+        return `<option value="${escapeHtml(t.name)}" ${t.name === defaultReceive ? 'selected' : ''}>${escapeHtml(t.name)}${suffix}</option>`;
+      }).join('');
 
-      const body = `
-        <p class="text-xs text-arcane-muted">Escolha qual bilhete deseja <strong class="text-arcane-ivory">receber</strong> no Negociante:</p>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-          ${orderedChoices.map(t => {
-            const missCount = cons.missing[t.name] || 0;
-            return `
-              <button type="button" data-action="execute-trade" data-trade-type="${tradeType}" data-ticket="${escapeHtml(t.name)}"
-                class="min-h-[46px] p-2 rounded-xl border flex items-center justify-between gap-2 transition text-left
-                ${missCount > 0
-                  ? 'bg-emerald-950/45 border-emerald-400/50 hover:bg-emerald-950/75'
-                  : 'bg-abyss-800 border-arcane-gold/20 hover:bg-abyss-600'}">
-                <span class="flex items-center gap-2 min-w-0">
-                  ${renderLocalImg(t.file, 'ticket', t.name, 'w-6 h-6', t.glyph, t.color)}
-                  <span class="text-xs font-semibold text-arcane-ivory truncate">${escapeHtml(t.name)}</span>
-                </span>
-                ${missCount > 0 ? `<span class="text-[10px] font-bold text-emerald-300 shrink-0">Falta ${missCount}</span>` : ''}
-              </button>
-            `;
-          }).join('')}
-        </div>
-      `;
+      let title = 'Negociante de Bilhetes';
+      let giveSectionHtml = '';
 
-      openModal(
-        titleMap[tradeType],
-        body,
-        `<button type="button" data-action="close-modal" class="min-h-[42px] px-4 py-2 rounded-xl bg-abyss-700 text-arcane-ivory text-xs font-bold">Cancelar</button>`
-      );
-    }
-
-    function executeTrade(tradeType, targetTicket) {
-      if (!HERO_TICKET_NAMES.includes(targetTicket)) return;
-      const cons = computeConsolidation();
-
-      if (tradeType === 'scrap') {
-        if (clampInt(state.scrap, 0, 999) < 6) {
-          showToast('Sucata insuficiente.', 'warning');
-          return;
-        }
-        state.scrap -= 6;
-      } else if (tradeType === 'trio') {
-        const donor = HERO_TICKET_NAMES.find(t => cons.surplus[t] >= 3);
-        if (!donor) {
-          showToast('Nenhum conjunto de 3 excedentes iguais disponível.', 'warning');
-          return;
-        }
-        state.inventory[donor] = Math.max(0, state.inventory[donor] - 3);
-      } else if (tradeType === 'quad') {
-        let toRemove = 4;
-        // Prioriza remover sobras individuais (excedente % 3 > 0) para preservar trios inteiros
-        const byRemainder = [...HERO_TICKET_NAMES].sort((a, b) => {
-          const ra = cons.surplus[a] % 3;
-          const rb = cons.surplus[b] % 3;
-          if ((rb > 0) !== (ra > 0)) return (rb > 0) ? 1 : -1;
-          return ra - rb;
-        });
-
-        const planned = Object.create(null);
-        for (const t of byRemainder) {
-          if (toRemove <= 0) break;
-          const avail = cons.surplus[t];
-          if (avail > 0) {
-            const take = Math.min(avail, toRemove);
-            planned[t] = take;
-            toRemove -= take;
+      if (tradeType === 'triple') {
+        if (m.tripleTrades <= 0) return;
+        title = 'Trocar 3 Bilhetes Iguais';
+        giveSectionHtml = `
+          <div class="space-y-1.5">
+            <label for="trade-give-triple" class="block text-xs font-semibold text-arcane-ivory">Entregar 3 excedentes de:</label>
+            <select id="trade-give-triple" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/25 text-xs text-arcane-ivory focus:outline-none focus:border-arcane-gold">
+              ${m.tripleSources.map(src => `<option value="${escapeHtml(src.name)}">${escapeHtml(src.name)} (excedente: ${src.surplus})</option>`).join('')}
+            </select>
+          </div>
+        `;
+      } else if (tradeType === 'any4') {
+        if (m.any4Trades <= 0) return;
+        title = 'Trocar 4 Bilhetes Quaisquer';
+        // Pré-seleciona automaticamente 4 excedentes (começando pelos menos próximos de formar trinca)
+        const surplusList = HERO_TICKET_NAMES
+          .filter(t => (cons.surplus[t] || 0) > 0)
+          .sort((a, b) => (cons.surplus[a] % 3) - (cons.surplus[b] % 3) || cons.surplus[b] - cons.surplus[a]);
+        const prePick = Object.create(null);
+        let picked = 0;
+        for (const t of surplusList) {
+          const take = Math.min(cons.surplus[t], 4 - picked);
+          if (take > 0) {
+            prePick[t] = take;
+            picked += take;
           }
+          if (picked >= 4) break;
         }
-        if (toRemove > 0) {
-          showToast('Excedentes insuficientes para troca de 4 quaisquer.', 'warning');
-          return;
-        }
-        for (const t of Object.keys(planned)) {
-          state.inventory[t] = Math.max(0, state.inventory[t] - planned[t]);
-        }
+
+        giveSectionHtml = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-arcane-ivory">Selecione 4 excedentes para entregar:</span>
+              <span id="trade-any4-counter" class="font-bold text-emerald-300">4 / 4</span>
+            </div>
+            <div class="space-y-1.5 max-h-48 overflow-y-auto pr-1">
+              ${HERO_TICKETS.filter(t => (cons.surplus[t.name] || 0) > 0).map(t => {
+                const max = cons.surplus[t.name];
+                const initVal = prePick[t.name] || 0;
+                return `
+                  <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-abyss-950/80 border border-arcane-gold/18">
+                    <span class="inline-flex items-center gap-2 text-xs text-arcane-ivory min-w-0">
+                      ${renderLocalImg(t.file, 'ticket', t.name, 'w-5 h-5', t.glyph, t.color)}
+                      <span class="truncate">${escapeHtml(t.name)}</span>
+                      <span class="text-[10px] text-arcane-muted">(máx ${max})</span>
+                    </span>
+                    <input type="number" min="0" max="${max}" value="${initVal}" data-any4-ticket="${escapeHtml(t.name)}"
+                      class="trade-any4-input w-14 min-h-[36px] rounded-lg bg-abyss-900 border border-arcane-gold/25 text-center text-xs font-bold text-arcane-ivory focus:outline-none focus:border-arcane-gold" />
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (tradeType === 'scrap') {
+        if (m.scrapTrades <= 0) return;
+        title = 'Trocar 6 Bilhetes de Sucata';
+        giveSectionHtml = `
+          <div class="tarot-subpanel rounded-xl p-3 text-xs text-arcane-ivory/90 flex items-center justify-between">
+            <span>Entregar <strong>6 Sucatas</strong></span>
+            <span class="text-arcane-muted">Disponível: ${state.scrap}</span>
+          </div>
+        `;
       } else {
         return;
       }
 
-      state.inventory[targetTicket] = clampInt((state.inventory[targetTicket] || 0) + 1, 0, 999);
-      closeModal();
-      renderAll();
-      showToast(`Troca concluída! +1 ${targetTicket} no inventário.`, 'success');
+      const body = `
+        <div class="space-y-3.5">
+          ${giveSectionHtml}
+          <div class="space-y-1.5">
+            <label for="trade-receive-ticket" class="block text-xs font-semibold text-arcane-gold">Receber 1 bilhete da sua escolha:</label>
+            <select id="trade-receive-ticket" class="w-full min-h-[44px] px-3 py-2 rounded-xl bg-abyss-950 border border-arcane-gold/45 text-xs font-semibold text-arcane-ivory focus:outline-none focus:border-arcane-gold">
+              ${receiveOptionsHtml}
+            </select>
+          </div>
+        </div>
+      `;
+
+      openModal(
+        title,
+        body,
+        `
+          <button type="button" data-action="close-modal" class="min-h-[42px] px-4 py-2 rounded-xl bg-abyss-700 text-arcane-ivory text-xs font-bold">Cancelar</button>
+          <button type="button" id="btn-confirm-trade" data-action="confirm-trade" data-trade-type="${escapeHtml(tradeType)}"
+            class="min-h-[42px] px-4 py-2 rounded-xl bg-arcane-gold hover:bg-arcane-goldDeep text-abyss-950 text-xs font-extrabold">
+            Confirmar Troca
+          </button>
+        `
+      );
     }
 
     /* =========================================================================
-       9. DELEGAÇÃO CENTRALIZADA DE EVENTOS (ZERO HANDLERS INLINE)
+       8. DELEGAÇÃO DE EVENTOS (ZERO HANDLERS INLINE)
        ========================================================================= */
+
     document.addEventListener('click', (e) => {
-      // Fecha dropdown ao clicar fora
+      // Fecha o dropdown de visualização ao clicar fora dele
       const dropdownWrap = document.getElementById('view-dropdown-wrapper');
       if (dropdownWrap && !dropdownWrap.contains(e.target)) {
-        closeViewDropdown();
+        closeViewMenu();
       }
 
       // Fecha modal ao clicar no fundo escuro
-      if (e.target.id === 'modal-overlay') {
+      if (e.target && e.target.id === 'modal-overlay') {
         closeModal();
         return;
       }
 
       const target = e.target.closest('[data-action]');
       if (!target) return;
-
       const action = target.dataset.action;
 
       switch (action) {
@@ -2024,8 +2336,9 @@
         case 'toggle-view-menu': {
           const menu = document.getElementById('view-dropdown-menu');
           const btn = document.getElementById('btn-view-dropdown');
-          const opening = menu.classList.toggle('hidden') === false;
-          btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+          const willOpen = menu.classList.contains('hidden');
+          menu.classList.toggle('hidden', !willOpen);
+          btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
           break;
         }
 
@@ -2033,25 +2346,36 @@
           const v = target.dataset.view;
           if (['auto', 'desktop', 'mobile'].includes(v)) {
             state.settings.viewPref = v;
-            closeViewDropdown();
-            applyViewMode();
+            closeViewMenu();
             saveState();
-            const label = v === 'auto' ? 'Automático' : (v === 'desktop' ? 'Versão Desktop' : 'Versão Mobile');
-            showToast(`Visualização: ${label}`, 'info');
+            applyViewMode();
+          }
+          break;
+        }
+
+        case 'switch-tab': {
+          const tab = target.dataset.tab;
+          if (['ranking', 'houses', 'inventory'].includes(tab)) {
+            state.mobileTab = tab;
+            applyViewMode();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
           }
           break;
         }
 
         case 'confirm-reset':
-          openResetConfirmModal();
+          openResetModal();
           break;
 
         case 'do-reset-all': {
           const keepView = state.settings.viewPref;
           const keepFavs = [...state.favorites];
+          const keepIgnored = [...state.ignored];
           state = createDefaultState(keepView);
           state.favorites = keepFavs;
+          state.ignored = keepIgnored;
           document.getElementById('search-input').value = '';
+          document.getElementById('ticket-filter').value = '';
           closeModal();
           renderAll();
           showToast('Bilhetes zerados e casas restauradas para Casa 1.', 'info');
@@ -2070,120 +2394,123 @@
           showToast('Inventário e Sucata zerados.', 'info');
           break;
 
-        case 'switch-tab': {
-          const tab = target.dataset.tab;
-          if (['ranking', 'houses', 'inventory'].includes(tab)) {
-            state.mobileTab = tab;
-            applyMobileTabs();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }
-          break;
-        }
-
         case 'add-house': {
+          if (state.houses.length >= 20) {
+            showToast('Limite de 20 casas atingido.', 'error');
+            return;
+          }
           const nextNum = state.houses.length + 1;
-          const newHouse = createDefaultHouse(`Casa ${nextNum}`);
-          state.houses.push(newHouse);
-          state.selectedHouseId = newHouse.id;
+          const newId = `house_${Date.now()}_${nextNum}`;
+          state.houses.push({
+            id: newId,
+            name: `Casa ${nextNum}`,
+            active: true,
+            needs: createEmptyTicketMap()
+          });
+          state.selectedHouseId = newId;
           renderAll();
           break;
         }
 
         case 'select-house': {
-          if (e.target.matches('input[type="checkbox"]')) return;
-          const id = target.dataset.houseId;
-          if (state.houses.some(h => h.id === id)) {
-            state.selectedHouseId = id;
+          const hId = target.dataset.houseId;
+          if (state.houses.some(h => h.id === hId)) {
+            state.selectedHouseId = hId;
             renderAll();
           }
           break;
         }
 
-        case 'remove-house': {
-          const id = target.dataset.houseId;
-          if (state.houses.length <= 1) {
-            state.houses = [{
-              id: 'house_1',
-              name: 'Casa 1',
-              active: true,
-              needs: createEmptyTicketMap()
-            }];
-            state.selectedHouseId = 'house_1';
+        case 'toggle-house-active': {
+          const house = state.houses.find(h => h.id === target.dataset.houseId);
+          if (house) {
+            house.active = !house.active;
             renderAll();
-            showToast('Casa 1 restaurada e zerada.', 'info');
-          } else {
-            state.houses = state.houses.filter(h => h.id !== id);
-            if (state.selectedHouseId === id) state.selectedHouseId = state.houses[0].id;
+          }
+          break;
+        }
+
+        case 'delete-house': {
+          if (state.houses.length <= 1) return;
+          const hId = target.dataset.houseId;
+          state.houses = state.houses.filter(h => h.id !== hId);
+          if (!state.houses.some(h => h.id === state.selectedHouseId)) {
+            state.selectedHouseId = state.houses[0].id;
+          }
+          renderAll();
+          break;
+        }
+
+        case 'clear-house-needs': {
+          const house = state.houses.find(h => h.id === target.dataset.houseId);
+          if (house) {
+            house.needs = createEmptyTicketMap();
             renderAll();
-            showToast('Casa removida.', 'info');
+          }
+          break;
+        }
+
+        case 'step-house-need': {
+          const house = state.houses.find(h => h.id === target.dataset.houseId);
+          const ticket = target.dataset.ticket;
+          const delta = Number(target.dataset.delta);
+          if (house && HERO_TICKET_NAMES.includes(ticket) && Number.isFinite(delta)) {
+            house.needs[ticket] = clampInt((house.needs[ticket] || 0) + delta, 0, 999);
+            renderAll();
           }
           break;
         }
 
         case 'unlock-house': {
-          const id = target.dataset.houseId;
-          const house = state.houses.find(h => h.id === id);
+          const house = state.houses.find(h => h.id === target.dataset.houseId);
           if (!house) return;
-          const total = HERO_TICKET_NAMES.reduce((sum, t) => sum + clampInt(house.needs[t], 0, 999), 0);
-          const hasAll = total > 0 && HERO_TICKET_NAMES.every(t => clampInt(state.inventory[t], 0, 999) >= clampInt(house.needs[t], 0, 999));
-          if (!hasAll) return;
-
-          for (const t of HERO_TICKET_NAMES) {
-            state.inventory[t] = Math.max(0, clampInt(state.inventory[t], 0, 999) - clampInt(house.needs[t], 0, 999));
+          const check = canUnlockHouse(house);
+          if (!check.ok) {
+            showToast('Você ainda não tem todos os bilhetes desta casa.', 'error');
+            return;
           }
-
+          for (const t of HERO_TICKET_NAMES) {
+            const req = clampInt(house.needs[t], 0, 999);
+            state.inventory[t] = clampInt((state.inventory[t] || 0) - req, 0, 999);
+          }
           const unlockedName = house.name;
           if (state.houses.length > 1) {
-            state.houses = state.houses.filter(h => h.id !== id);
+            state.houses = state.houses.filter(h => h.id !== house.id);
             state.selectedHouseId = state.houses[0].id;
           } else {
             house.needs = createEmptyTicketMap();
           }
           renderAll();
-          showToast(`"${unlockedName}" desbloqueada e descontada do inventário!`, 'success');
+          showToast(`${unlockedName} desbloqueada! Bilhetes descontados do inventário.`, 'success');
           break;
         }
 
-        case 'change-house-need': {
-          const id = target.dataset.houseId;
+        case 'step-inv': {
           const ticket = target.dataset.ticket;
-          const delta = Number(target.dataset.delta);
-          const house = state.houses.find(h => h.id === id);
-          if (!house || !HERO_TICKET_NAMES.includes(ticket) || !Number.isFinite(delta)) return;
-          house.needs[ticket] = clampInt((house.needs[ticket] || 0) + delta, 0, 999);
-          renderAll();
-          break;
-        }
-
-        case 'change-inv': {
-          const ticket = target.dataset.ticket;
-          const delta = Number(target.dataset.delta);
-          if (!HERO_TICKET_NAMES.includes(ticket) || !Number.isFinite(delta)) return;
-          state.inventory[ticket] = clampInt((state.inventory[ticket] || 0) + delta, 0, 999);
-          renderAll();
-          break;
-        }
-
-        case 'change-scrap': {
           const delta = Number(target.dataset.delta);
           if (!Number.isFinite(delta)) return;
-          state.scrap = clampInt(state.scrap + delta, 0, 999);
-          renderAll();
+          if (ticket === 'Sucata') {
+            state.scrap = clampInt(state.scrap + delta, 0, 999);
+            renderAll();
+          } else if (HERO_TICKET_NAMES.includes(ticket)) {
+            state.inventory[ticket] = clampInt((state.inventory[ticket] || 0) + delta, 0, 999);
+            renderAll();
+          }
           break;
         }
 
         case 'set-mode': {
-          const m = target.dataset.mode;
-          if (['normal', 'turbo', 'average'].includes(m)) {
-            state.settings.mode = m;
+          const mode = target.dataset.mode;
+          if (['normal', 'turbo', 'average'].includes(mode)) {
+            state.settings.mode = mode;
             renderAll();
           }
           break;
         }
 
         case 'set-winrate': {
-          const v = clampInt(target.dataset.value, 0, 100);
-          state.settings.winRate = v;
+          const val = clampInt(target.dataset.value, 0, 100);
+          state.settings.winRate = Math.round(val / 5) * 5;
           renderAll();
           break;
         }
@@ -2193,13 +2520,41 @@
           renderAll();
           break;
 
+        case 'toggle-hide-ignored':
+          state.settings.hideIgnored = !state.settings.hideIgnored;
+          renderAll();
+          break;
+
         case 'toggle-favorite': {
           e.stopPropagation();
           const heroId = Number(target.dataset.heroId);
           if (!VALID_HERO_IDS.has(heroId)) return;
           const idx = state.favorites.indexOf(heroId);
-          if (idx >= 0) state.favorites.splice(idx, 1);
-          else state.favorites.push(heroId);
+          if (idx >= 0) {
+            state.favorites.splice(idx, 1);
+          } else {
+            state.favorites.push(heroId);
+            // Exclusividade mútua: remove de ignorados caso estivesse marcado
+            const ignIdx = state.ignored.indexOf(heroId);
+            if (ignIdx >= 0) state.ignored.splice(ignIdx, 1);
+          }
+          renderAll();
+          break;
+        }
+
+        case 'toggle-ignored': {
+          e.stopPropagation();
+          const heroId = Number(target.dataset.heroId);
+          if (!VALID_HERO_IDS.has(heroId)) return;
+          const idx = state.ignored.indexOf(heroId);
+          if (idx >= 0) {
+            state.ignored.splice(idx, 1);
+          } else {
+            state.ignored.push(heroId);
+            // Exclusividade mútua: remove de favoritos caso estivesse marcado
+            const favIdx = state.favorites.indexOf(heroId);
+            if (favIdx >= 0) state.favorites.splice(favIdx, 1);
+          }
           renderAll();
           break;
         }
@@ -2208,13 +2563,12 @@
           const heroId = Number(target.dataset.heroId);
           if (!VALID_HERO_IDS.has(heroId)) return;
           state.expandedHeroId = state.expandedHeroId === heroId ? null : heroId;
-          renderRanking(computeConsolidation());
+          renderAll();
           break;
         }
 
         case 'record-normal-win': {
-          const heroId = Number(target.dataset.heroId);
-          const hero = HERO_BY_ID.get(heroId);
+          const hero = HERO_BY_ID.get(Number(target.dataset.heroId));
           if (!hero) return;
           hero.t.forEach(t => {
             state.inventory[t] = clampInt((state.inventory[t] || 0) + 1, 0, 999);
@@ -2236,11 +2590,17 @@
           const hero = HERO_BY_ID.get(Number(target.dataset.heroId));
           const idx = Number(target.dataset.choiceIdx);
           const type = target.dataset.matchType;
-          if (!hero || !Number.isInteger(idx) || idx < 0 || idx > 2) return;
+          if (!hero || !Number.isInteger(idx) || idx < 0) return;
 
-          const gained = type === 'turbo'
-            ? [[hero.t[0], hero.t[1]], [hero.t[0], hero.t[2]], [hero.t[1], hero.t[2]]][idx]
-            : [hero.t[idx]];
+          let gained = null;
+          if (type === 'turbo') {
+            const uniquePairs = getUniqueTurboPairs(hero);
+            gained = uniquePairs[idx];
+          } else if (type === 'loss') {
+            const uniqueOpts = getUniqueLossOptions(hero);
+            if (uniqueOpts[idx]) gained = [uniqueOpts[idx]];
+          }
+          if (!gained) return;
 
           gained.forEach(t => {
             state.inventory[t] = clampInt((state.inventory[t] || 0) + 1, 0, 999);
@@ -2255,78 +2615,143 @@
           openTradeModal(target.dataset.tradeType);
           break;
 
-        case 'execute-trade':
-          executeTrade(target.dataset.tradeType, target.dataset.ticket);
+        case 'confirm-trade': {
+          const tradeType = target.dataset.tradeType;
+          const receiveSelect = document.getElementById('trade-receive-ticket');
+          const receiveTicket = receiveSelect ? receiveSelect.value : '';
+          if (!HERO_TICKET_NAMES.includes(receiveTicket)) return;
+
+          const cons = computeConsolidation();
+
+          if (tradeType === 'triple') {
+            const giveSelect = document.getElementById('trade-give-triple');
+            const giveTicket = giveSelect ? giveSelect.value : '';
+            if (!HERO_TICKET_NAMES.includes(giveTicket) || (cons.surplus[giveTicket] || 0) < 3) {
+              showToast('Excedente insuficiente para trocar 3 iguais.', 'error');
+              return;
+            }
+            state.inventory[giveTicket] = clampInt((state.inventory[giveTicket] || 0) - 3, 0, 999);
+            state.inventory[receiveTicket] = clampInt((state.inventory[receiveTicket] || 0) + 1, 0, 999);
+            closeModal();
+            renderAll();
+            showToast(`Troca concluída: -3 ${giveTicket} → +1 ${receiveTicket}.`, 'success');
+          } else if (tradeType === 'any4') {
+            const inputs = Array.from(document.querySelectorAll('.trade-any4-input'));
+            let sum = 0;
+            const deductions = [];
+            for (const inp of inputs) {
+              const tName = inp.dataset.any4Ticket;
+              const max = cons.surplus[tName] || 0;
+              const qty = clampInt(inp.value, 0, max);
+              sum += qty;
+              if (qty > 0) deductions.push([tName, qty]);
+            }
+            if (sum !== 4) {
+              showToast(`Selecione exatamente 4 bilhetes (atual: ${sum}).`, 'error');
+              return;
+            }
+            deductions.forEach(([tName, qty]) => {
+              state.inventory[tName] = clampInt((state.inventory[tName] || 0) - qty, 0, 999);
+            });
+            state.inventory[receiveTicket] = clampInt((state.inventory[receiveTicket] || 0) + 1, 0, 999);
+            closeModal();
+            renderAll();
+            showToast(`Troca concluída: -4 excedentes → +1 ${receiveTicket}.`, 'success');
+          } else if (tradeType === 'scrap') {
+            if (state.scrap < 6) {
+              showToast('Sucata insuficiente (necessário 6).', 'error');
+              return;
+            }
+            state.scrap = clampInt(state.scrap - 6, 0, 999);
+            state.inventory[receiveTicket] = clampInt((state.inventory[receiveTicket] || 0) + 1, 0, 999);
+            closeModal();
+            renderAll();
+            showToast(`Troca concluída: -6 Sucatas → +1 ${receiveTicket}.`, 'success');
+          }
           break;
+        }
       }
     });
 
-    // Eventos de alteração (checkboxes, inputs numéricos e renomear casa)
+    // Inputs numéricos, busca, filtro, slider e renomeação de casa
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (!el) return;
+
+      if (el.id === 'search-input') {
+        state.settings.search = el.value.slice(0, 60);
+        renderAll();
+        return;
+      }
+
+      if (el.id === 'winrate-slider') {
+        state.settings.winRate = Math.round(clampInt(el.value, 0, 100) / 5) * 5;
+        renderAll();
+        return;
+      }
+
+      if (el.classList.contains('trade-any4-input')) {
+        const inputs = Array.from(document.querySelectorAll('.trade-any4-input'));
+        let total = 0;
+        inputs.forEach(inp => {
+          const max = Number(inp.max) || 0;
+          const v = clampInt(inp.value, 0, max);
+          total += v;
+        });
+        const counter = document.getElementById('trade-any4-counter');
+        if (counter) {
+          counter.textContent = `${total} / 4`;
+          counter.className = total === 4 ? 'font-bold text-emerald-300' : 'font-bold text-rose-300';
+        }
+        return;
+      }
+
+      const inputAction = el.dataset.inputAction;
+      if (!inputAction) return;
+
+      if (inputAction === 'rename-house') {
+        const house = state.houses.find(h => h.id === el.dataset.houseId);
+        if (house) {
+          house.name = el.value.slice(0, 40) || 'Casa';
+          saveState();
+          // Atualiza o texto na aba sem perder foco do input
+          const tabBtn = document.querySelector(`button[data-action="select-house"][data-house-id="${CSS.escape(house.id)}"] span.truncate`);
+          if (tabBtn) tabBtn.textContent = house.name;
+        }
+      } else if (inputAction === 'set-house-need') {
+        const house = state.houses.find(h => h.id === el.dataset.houseId);
+        const ticket = el.dataset.ticket;
+        if (house && HERO_TICKET_NAMES.includes(ticket)) {
+          house.needs[ticket] = clampInt(el.value, 0, 999);
+          renderAll();
+        }
+      } else if (inputAction === 'set-inv') {
+        const ticket = el.dataset.ticket;
+        if (ticket === 'Sucata') {
+          state.scrap = clampInt(el.value, 0, 999);
+          renderAll();
+        } else if (HERO_TICKET_NAMES.includes(ticket)) {
+          state.inventory[ticket] = clampInt(el.value, 0, 999);
+          renderAll();
+        }
+      }
+    });
+
     document.addEventListener('change', (e) => {
-      const target = e.target;
-
-      if (target.dataset.action === 'toggle-house-active') {
-        const house = state.houses.find(h => h.id === target.dataset.houseId);
-        if (house) {
-          house.active = Boolean(target.checked);
-          renderAll();
-        }
-        return;
-      }
-
-      if (target.id === 'house-name-input') {
-        const house = state.houses.find(h => h.id === target.dataset.houseId);
-        if (house) {
-          const clean = target.value.trim().slice(0, 40);
-          house.name = clean || house.name;
-          renderAll();
-        }
-        return;
-      }
-
-      if (target.dataset.action === 'set-inv') {
-        const ticket = target.dataset.ticket;
-        if (HERO_TICKET_NAMES.includes(ticket)) {
-          state.inventory[ticket] = clampInt(target.value, 0, 999);
-          renderAll();
-        }
-        return;
-      }
-
-      if (target.dataset.action === 'set-scrap') {
-        state.scrap = clampInt(target.value, 0, 999);
+      const el = e.target;
+      if (el && el.id === 'ticket-filter') {
+        state.settings.ticketFilter = HERO_TICKET_NAMES.includes(el.value) ? el.value : '';
         renderAll();
       }
     });
 
-    // Busca, Filtro de Bilhete e Slider de Taxa de Vitória
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      state.settings.search = e.target.value.slice(0, 60);
-      renderRanking(computeConsolidation());
-      saveState();
-    });
-
-    document.getElementById('ticket-filter').addEventListener('change', (e) => {
-      const val = e.target.value;
-      state.settings.ticketFilter = HERO_TICKET_NAMES.includes(val) ? val : '';
-      renderRanking(computeConsolidation());
-      saveState();
-    });
-
-    document.getElementById('winrate-slider').addEventListener('input', (e) => {
-      state.settings.winRate = clampInt(e.target.value, 0, 100);
-      renderAll();
-    });
-
-    // Fechar dropdown e modal com Escape
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        closeViewDropdown();
         closeModal();
+        closeViewMenu();
       }
     });
 
-    // Reage ao resize quando em modo Automático
     window.addEventListener('resize', () => {
       if (state.settings.viewPref === 'auto') {
         applyViewMode();
@@ -2334,7 +2759,9 @@
     });
 
     // Inicialização
+    populateTicketFilterSelect();
     document.getElementById('search-input').value = state.settings.search || '';
+    ensureSquareFavicon('img/ui/winged_eye.png');
     renderAll();
   </script>
 </body>
